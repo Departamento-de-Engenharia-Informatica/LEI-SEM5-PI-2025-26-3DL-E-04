@@ -1,5 +1,16 @@
 using PortManagement.Models
 
+public class DockCreateDto
+{
+    public string DockName { get; set; }
+    public string Location { get; set; }
+    public double Depth { get; set; }
+    public double Length { get; set; }
+    public double MaxDraft { get; set; }
+    public List<Guid> AllowedVesselTypeIds { get; set; } = new List<Guid>();
+}
+
+
 public class Dock 
 {
     public Guid ID { get; private set; }
