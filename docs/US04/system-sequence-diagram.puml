@@ -14,7 +14,7 @@ activate POA
 
     POA -> System : requests to register a dock
     activate System
-        System --> POA : collects inputs (name, location, length, depth, maxDraft, allowedVesselTypes)
+        System --> POA : collects inputs (name, location, length, depth, maxDraft,   AllowedVesselTypes)
     deactivate System
 
     POA -> System : provides inputs

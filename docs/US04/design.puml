@@ -21,8 +21,8 @@ activate POA
 
       POA -> UI : requests to register a dock
       activate UI
-            UI -> UI : collect inputs (name, location, length, depth, maxDraft, allowedVesselTypes)
-            UI -> DCTRL : createDock(name, location, length, depth, maxDraft, allowedVesselTypes)
+            UI -> UI : collect inputs (name, location, length, depth, maxDraft,   AllowedVesselTypes)
+            UI -> DCTRL : createDock(name, location, length, depth, maxDraft,   AllowedVesselTypes)
             activate DCTRL
                   DCTRL -> DSVC
                   activate DSVC
@@ -33,9 +33,9 @@ activate POA
                                     VTREPO --> VTSVC : VesselType
                               deactivate VTREPO
                               VTSVC -> DSVC : VesselType
-                  DCTRL -> DSVC : createDock(name, location, length, depth, maxDraft, allowedVesselTypes)
+                  DCTRL -> DSVC : createDock(name, location, length, depth, maxDraft,   AllowedVesselTypes)
                   activate DSVC
-                        DSVC -> D : new Dock(name, location, length, depth, maxDraft, allowedVesselTypes)
+                        DSVC -> D : new Dock(name, location, length, depth, maxDraft,   AllowedVesselTypes)
                         activate D
                               D -> D : validateInputs(...)
                               D --> DSVC : Dock
