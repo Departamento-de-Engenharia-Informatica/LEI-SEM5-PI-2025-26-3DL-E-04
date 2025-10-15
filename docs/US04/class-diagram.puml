@@ -7,31 +7,37 @@ skinparam classAttributeIconSize 0
 
 title Class Diagram - US223
 
-class PortAuthorityOfficer {
+class PortAuthorityOfficerMenu {
     + registerDock()
+    + updateDock()
 }
+
+' findDock() -> can the officer is supposed to filter the docks with the criteria?
+
 
 class DocksController {
     + Controller(DockService)
     + createDock(name: string, location: string, length: double, depth: double, maxDraft: double) : String
+    + updateDock(newName: string?, newLocation: string?, newLength: double?, newDepth: double?, newMaxDraft: double?) : void
 }
 
-' createDock returns a message
+' createDock and updateDock returns a message
 
 class DockService {
     + DocksService(DockRepository)
     + createDock(name: string, location: string, length: double, depth: double, maxDraft: double) : Dock
+    + updateDock(newName: string?, newLocation: string?, newLength: double?, newDepth: double?, newMaxDraft: double?) : void
     + findDock(name: string, location: string, allowedVesselTypes: List<VesselType>)
 }
 
-class ShowRequestRepository {
+class DockRepository {
     + DockRepository()
     + save(Dock) : Dock
     + findDock(name: string, location: string, allowedVesselTypes: List<VesselType>)
 }
 
-class ShowRequest {
-    - DockId: int
+class Dock {
+    - DockID: int
     - DockName: string
     - Depth: double
     - Length: double
@@ -49,18 +55,27 @@ class ShowRequest {
 }
 
 class VesselType {
-    - 
-    - 
-    - 
+    - VesselName: string
+    - Description: string
+    - Capacity: double
+    - Rows: int
+    - Tiers: int
+    - Bays: int
+    + getVesselName(): string
+    + getDescription(): string
+    + getCapacity(): double
+    + getRows(): int
+    + getTiers(): int
+    + getBays(): int
 }
 
-' to be added when the Vessel
+' to be updated later when the VesselType class is completed
 
 PortAuthorityOfficer "1" ..> "1" DocksController
-DocksController "1" ..> "1" DocktService
+DocksController "1" ..> "1" DockService
 DockService "1" ..> "1" DockRepository
 DockService ..> Dock : creates
-DockRepository "1" ..> "1" ShowRequest : persists
+DockRepository "1" ..> "1" Dock : persists
 Dock "1.." --> "0.." VesselType : allows 
 
 @enduml
