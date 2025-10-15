@@ -12,18 +12,11 @@ namespace PortManagement.Services
         _context = context;
     }
 
-    public async Task<Dock> AddDockAsync(DockCreateDto dto)
+    public async Task<Dock> AddDockAsync(CreateDockDto dto)
     {
-        // Validate dto...
+        var vesselTypes = await ValidateAndGetVesselTypesAsync(dto.AllowedVesselTypes);
 
-        var vesselTypes = await _context.VesselTypes
-            .Where(v => dto.AllowedVesselTypeIds.Contains(v.Id))
-            .ToListAsync();
-
-        if (vesselTypes.Count != dto.AllowedVesselTypeIds.Count)
-            throw new ArgumentException("Some vessel types do not exist.");
-
-        var dock = new Dock(dto.DockName, dto.Location, dto.Depth, dto.Length, dto.MaxDraft)
+        var dock = new Dock(dto)
         {
             AllowedVesselTypes = vesselTypes
         };
@@ -34,56 +27,69 @@ namespace PortManagement.Services
         return dock;
     }
 
-
     // Update existing dock
-    public async Task<Dock?> UpdateDockAsync(Guid id, DockUpdateDto dto)
+    public async Task<Dock?> UpdateDockAsync(Guid id, UpdateDockDto dto)
     {
         var dock = await _context.Docks
             .Include(d => d.AllowedVesselTypes)
-            .FirstOrDefaultAsync(d => d.ID == id);
+            .FirstOrDefaultAsync(d => d.DockID == id);
 
         if (dock == null)
             return null;
 
-        dock.UpdateDock(dto.Name, dto.Location, dto.Length, dto.Depth, dto.MaxDraft);
+        dock.UpdateDock(dto);
 
-        if (dto.AllowedVesselTypeIds != null)
+        if (dto.AllowedVesselTypes != null)
         {
-            var vesselTypes = await _context.VesselTypes
-            .Where(v => dto.AllowedVesselTypeIds.Contains(v.Id))
-            .ToListAsync();
-
-            if (vesselTypes.Count != dto.AllowedVesselTypeIds.Count)
-            {
-                var foundIds = vesselTypes.Select(v => v.Id).ToHashSet();
-                var invalidIds = dto.AllowedVesselTypeIds.Where(id => !foundIds.Contains(id)).ToList();
-                throw new ArgumentException($"Invalid vessel type IDs: {string.Join(", ", invalidIds)}");
-            }
-
+            var vesselTypes = await ValidateAndGetVesselTypesAsync(dto.AllowedVesselTypes);
             dock.AllowedVesselTypes = vesselTypes;
+
+            // dock.AllowedVesselTypes.Clear();
+            // foreach (var vt in vesselTypes)
+            // {
+            //     dock.AllowedVesselTypes.Add(vt);
+            // }
         }
 
         await _context.SaveChangesAsync();
         return dock;
     }
 
-        //???
-        public async Task<List<Dock>> SearchDocksAsync(string? name, string? location, Guid? vesselTypeId)
+    private async Task<List<VesselType>> ValidateAndGetVesselTypesAsync(List<Guid> typeIds)
         {
-            var query = _context.Docks
-                .Include(d => d.AllowedVesselTypes)
-                .AsQueryable();
+            if (typeIds == null || !typeIds.Any())
+                return new List<VesselType>();
 
-            if (!string.IsNullOrEmpty(name))
-                query = query.Where(d => d.DockName.Contains(name));
+            var vesselTypes = await _context.VesselTypes
+                .Where(v => typeIds.Contains(v.TypeId))
+                .ToListAsync();
 
-            if (!string.IsNullOrEmpty(location))
-                query = query.Where(d => d.Location.Contains(location));
+            var foundIds = vesselTypes.Select(v => v.TypeId).ToHashSet();
+            var invalidIds = typeIds.Where(id => !foundIds.Contains(id)).ToList();
 
-            if (vesselTypeId.HasValue)
-                query = query.Where(d => d.AllowedVesselTypes.Any(v => v.Id == vesselTypeId.Value));
+            if (invalidIds.Any())
+                throw new ArgumentException($"Invalid vessel type IDs: {string.Join(", ", invalidIds)}");
 
-            return await query.ToListAsync();
+            return vesselTypes;
         }
+
+        //???
+        // public async Task<List<Dock>> SearchDocksAsync(string? name, string? location, Guid? vesselTypeId)
+        // {
+        //     var query = _context.Docks
+        //         .Include(d => d.AllowedVesselTypes)
+        //         .AsQueryable();
+
+        //     if (!string.IsNullOrEmpty(name))
+        //         query = query.Where(d => d.DockName.Contains(name));
+
+        //     if (!string.IsNullOrEmpty(location))
+        //         query = query.Where(d => d.Location.Contains(location));
+
+        //     if (vesselTypeId.HasValue)
+        //         query = query.Where(d => d.AllowedVesselTypes.Any(v => v.Id == vesselTypeId.Value));
+
+        //     return await query.ToListAsync();
+        // }
     }
 }
