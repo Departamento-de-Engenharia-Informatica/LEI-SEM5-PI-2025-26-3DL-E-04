@@ -5,51 +5,51 @@ skinparam shadowing false
 
 autonumber
 
-title Full Sequence Diagram - US230
+title Full Sequence Diagram - US223
 
-actor "CRM Collaborator" as CRMC
-participant ":CRMCollaboratorMenu" as UI
-participant ":ShowRequestController" as CTRL
-participant ":ShowRequestService" as SVC
-participant ":ShowRequestRepository" as REPO
-participant ":ShowRequest" as SR
-participant ":Customer" as CUST
+actor "Port Officer Authority" as POA
+participant ":PortOfficerAuthorityMenu" as UI
+participant ":DocksController" as CTRL
+participant ":DockService" as SVC
+participant ":DockRepository" as REPO
+participant ":Dock" as SR
+participant ":VesselType" as VT
 
-activate CRMC
+activate POA
 
-      CRMC -> UI : requests to register a show request
+      POA -> UI : requests to register a dock
       activate UI
-            UI -> UI : collect inputs (customerVatNumber, place, description, nDronesRequired, date, time)
-            UI -> CTRL : createShowRequest(customerVatNumber, place, description, nDronesRequired, date, time)
+            UI -> UI : collect inputs (name, location, length, depth, maxDraft, allowedVesselTypes)
+            UI -> CTRL : createDock(name, location, length, depth, maxDraft, allowedVesselTypes)
             activate CTRL
-                  CTRL -> SVC : findCustomerById(customerVatNumber)
+                  CTRL -> SVC : findVTomerById(VTomerVatNumber)
                   activate SVC
-                        SVC -> REPO : findCustomerById(customerVatNumber)
+                        SVC -> REPO : findVTomerById(VTomerVatNumber)
                         activate REPO
-                              REPO --> SVC : Customer
+                              REPO --> SVC : VesselType
                         deactivate REPO
-                  SVC --> CTRL : Customer
+                  SVC --> CTRL : VesselType
                   CTRL -> CTRL : generateUniqueId()
-                  CTRL -> SVC : createShowRequest(requestID, time, description, place, nDronesRequired, date, customer)
+                  CTRL -> SVC : createDock(name, location, length, depth, maxDraft, allowedVesselTypes)
                   activate SVC
-                        SVC -> SR : new ShowRequest(requestID, time, description, place, nDronesRequired, date, customer)
+                        SVC -> SR : new Dock(name, location, length, depth, maxDraft, allowedVesselTypes)
                         activate SR
                               SR -> SR : validateInputs(...)
-                              SR -> CUST : getStatus()
-                              activate CUST
-                                    CUST --> SR : CustomerStatus
-                              deactivate CUST
-                              SR --> SVC : ShowRequest
+                              SR -> VT : getStatus()
+                              activate VT
+                                    VT --> SR : VTomerStatus
+                              deactivate VT
+                              SR --> SVC : Dock
                         deactivate SR
-                        SVC -> REPO : save(showRequest)
+                        SVC -> REPO : save(Dock)
                         activate REPO
-                              REPO --> SVC : ShowRequest
+                              REPO --> SVC : Dock
                         deactivate REPO
-                  SVC --> CTRL : ShowRequest
+                  SVC --> CTRL : Dock
             deactivate CTRL
-            UI --> CRMC : displays "Show Request created with ID: ..."
+            UI --> POA : displays "Show Request created with ID: ..."
       deactivate UI
 
-deactivate CRMC
+deactivate POA
 
 @enduml

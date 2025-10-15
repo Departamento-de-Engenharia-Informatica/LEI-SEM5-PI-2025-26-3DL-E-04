@@ -12,16 +12,16 @@ participant ":System" as System
 
 activate POA
 
-    CRMC -> System : requests to register a show request
+    POA -> System : requests to register a dock
     activate System
-        System --> CRMC : collects inputs (customerVatNumber, place, description, nDronesRequired, date, time)
+        System --> POA : collects inputs (name, location, length, depth, maxDraft, allowedVesselTypes)
     deactivate System
 
-    CRMC -> System : provides inputs
+    POA -> System : provides inputs
     activate System
-        System --> CRMC : displays "Show Request created with ID: <requestId>"
+        System --> POA : displays "Dock created with ID: <DockID>"
     deactivate System
 
-deactivate CRMC
+deactivate POA
 
 @enduml
