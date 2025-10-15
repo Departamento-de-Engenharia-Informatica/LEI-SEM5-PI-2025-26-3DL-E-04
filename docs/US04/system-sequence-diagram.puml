@@ -1,0 +1,27 @@
+@startuml
+skinparam monochrome true
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+autonumber
+
+title System Sequence Diagram (SSD) - US223
+
+actor "Port Office Authority" as POA
+participant ":System" as System
+
+activate POA
+
+    CRMC -> System : requests to register a show request
+    activate System
+        System --> CRMC : collects inputs (customerVatNumber, place, description, nDronesRequired, date, time)
+    deactivate System
+
+    CRMC -> System : provides inputs
+    activate System
+        System --> CRMC : displays "Show Request created with ID: <requestId>"
+    deactivate System
+
+deactivate CRMC
+
+@enduml

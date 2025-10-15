@@ -1,0 +1,66 @@
+@startuml
+skinparam monochrome true
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam linetype polyline
+skinparam classAttributeIconSize 0
+
+title Class Diagram - US223
+
+class PortAuthorityOfficer {
+    + registerDock()
+}
+
+class DocksController {
+    + Controller(DockService)
+    + createDock(name: string, location: string, length: double, depth: double, maxDraft: double) : String
+}
+
+' createDock returns a message
+
+class DockService {
+    + DocksService(DockRepository)
+    + createDock(name: string, location: string, length: double, depth: double, maxDraft: double) : Dock
+    + findDock(name: string, location: string, allowedVesselTypes: List<VesselType>)
+}
+
+class ShowRequestRepository {
+    + DockRepository()
+    + save(Dock) : Dock
+    + findDock(name: string, location: string, allowedVesselTypes: List<VesselType>)
+}
+
+class ShowRequest {
+    - DockId: int
+    - DockName: string
+    - Depth: double
+    - Length: double
+    - MaxDraft: double
+    - AllowedVesselTypes: List<VesselType>
+    + getDockId(): int
+    + getDockName(): string
+    + getDepth(): double
+    + getLength(): double
+    + getMaxDraft(): double
+    + getAllowedVesselTypes(): List<VesselType>
+
+    + Dock(name: string, location: string, length: double, depth: double, maxDraft: double)
+    + UpdateDock(newName: string?, newLocation: string?, newLength: double?, newDepth: double?, newMaxDraft: double?) : void
+}
+
+class VesselType {
+    - 
+    - 
+    - 
+}
+
+' to be added when the Vessel
+
+PortAuthorityOfficer "1" ..> "1" DocksController
+DocksController "1" ..> "1" DocktService
+DockService "1" ..> "1" DockRepository
+DockService ..> Dock : creates
+DockRepository "1" ..> "1" ShowRequest : persists
+Dock "1.." --> "0.." VesselType : allows 
+
+@enduml

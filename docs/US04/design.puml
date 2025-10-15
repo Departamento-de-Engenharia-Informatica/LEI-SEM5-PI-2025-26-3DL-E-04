@@ -1,0 +1,55 @@
+@startuml
+skinparam monochrome true
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+autonumber
+
+title Full Sequence Diagram - US230
+
+actor "CRM Collaborator" as CRMC
+participant ":CRMCollaboratorMenu" as UI
+participant ":ShowRequestController" as CTRL
+participant ":ShowRequestService" as SVC
+participant ":ShowRequestRepository" as REPO
+participant ":ShowRequest" as SR
+participant ":Customer" as CUST
+
+activate CRMC
+
+      CRMC -> UI : requests to register a show request
+      activate UI
+            UI -> UI : collect inputs (customerVatNumber, place, description, nDronesRequired, date, time)
+            UI -> CTRL : createShowRequest(customerVatNumber, place, description, nDronesRequired, date, time)
+            activate CTRL
+                  CTRL -> SVC : findCustomerById(customerVatNumber)
+                  activate SVC
+                        SVC -> REPO : findCustomerById(customerVatNumber)
+                        activate REPO
+                              REPO --> SVC : Customer
+                        deactivate REPO
+                  SVC --> CTRL : Customer
+                  CTRL -> CTRL : generateUniqueId()
+                  CTRL -> SVC : createShowRequest(requestID, time, description, place, nDronesRequired, date, customer)
+                  activate SVC
+                        SVC -> SR : new ShowRequest(requestID, time, description, place, nDronesRequired, date, customer)
+                        activate SR
+                              SR -> SR : validateInputs(...)
+                              SR -> CUST : getStatus()
+                              activate CUST
+                                    CUST --> SR : CustomerStatus
+                              deactivate CUST
+                              SR --> SVC : ShowRequest
+                        deactivate SR
+                        SVC -> REPO : save(showRequest)
+                        activate REPO
+                              REPO --> SVC : ShowRequest
+                        deactivate REPO
+                  SVC --> CTRL : ShowRequest
+            deactivate CTRL
+            UI --> CRMC : displays "Show Request created with ID: ..."
+      deactivate UI
+
+deactivate CRMC
+
+@enduml
