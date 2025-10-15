@@ -1,6 +1,7 @@
-using PortManagement.Models
-
 using System.ComponentModel.DataAnnotations;
+
+
+using PortManagement.Models
 
 public class CreateDockDto
 {
@@ -19,9 +20,8 @@ public class CreateDockDto
     [Range(0.1, double.MaxValue, ErrorMessage = "MaxDraft must be positive.")]
     public double MaxDraft { get; set; }
 
-    public List<Guid>  AllowedVesselTypes { get; set; } = new List<Guid>();
+    public List<Guid>  AllowedVesselTypes { get; set; } = new List<VesselType>();
 }
-
 
 public class UpdateDockDto 
 {       
@@ -30,8 +30,21 @@ public class UpdateDockDto
     public double? Length { get; set; } = null;
     public double? Depth { get; set; } = null;
     public double? MaxDraft { get; set; } = null;
-    public List<Guid>?  AllowedVesselTypes { get; set; } = new List<Guid>();
+    public List<Guid>?  AllowedVesselTypes { get; set; } = new List<VesselType>();
 }
+
+public class DockDto
+    {
+        public Guid DockID { get; set; }
+        public string DockName { get; set; }
+        public string DockLocation { get; set; }
+        public double Depth { get; set; }
+        public double Length { get; set; }
+        public double MaxDraft { get; set; }
+
+        // A list of the vessel types allowed for this dock
+        public List<VesselTypeDto> AllowedVesselTypes { get; set; } = new();
+    }
 
 public class Dock 
 {
