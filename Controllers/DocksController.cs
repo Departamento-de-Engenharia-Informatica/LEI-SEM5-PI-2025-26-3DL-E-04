@@ -43,7 +43,7 @@ namespace PortManagement.Controllers
 
             try
             {
-                var dock = await _service.UpdateDockAsync(dto);
+                var dock = await _service.UpdateDockAsync(id, dto);
                 
                 if (dock == null)
                 {
