@@ -30,7 +30,7 @@ namespace PortManagement.Services
     }
 
     // Update existing dock
-    public async Task<Dock?> UpdateDockAsync(Guid id, UpdateDockDto dto)
+    public async Task<Dock> UpdateDockAsync(Guid id, UpdateDockDto dto)
     {
         var dock = await _context.Docks
             .Include(d => d.AllowedVesselTypes)
