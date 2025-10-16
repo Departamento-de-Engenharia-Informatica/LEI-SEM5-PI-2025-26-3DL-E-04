@@ -20,7 +20,7 @@ public class CreateDockDto
     [Range(0.1, double.MaxValue, ErrorMessage = "MaxDraft must be positive.")]
     public double MaxDraft { get; set; }
 
-    public List<Guid>  AllowedVesselTypes { get; set; } = new List<VesselType>();
+    public List<Guid>  AllowedVesselTypes { get; set; } = new List<Guid>();
 }
 
 public class UpdateDockDto 
@@ -30,7 +30,7 @@ public class UpdateDockDto
     public double? Length { get; set; } = null;
     public double? Depth { get; set; } = null;
     public double? MaxDraft { get; set; } = null;
-    public List<Guid>?  AllowedVesselTypes { get; set; } = new List<VesselType>();
+    public List<Guid>?  AllowedVesselTypes { get; set; } = new List<Guid>();
 }
 
 public class DockDto
@@ -55,11 +55,11 @@ public class Dock
     public double Length { get; private set; }
     public double MaxDraft { get; private set; }
 
-    public List<VesselType> AllowedVesselType { get; private set; } = new List<VesselType>();   // validation on the service layer cause database cannot be accessed from here
+    public List<VesselType> AllowedVesselTypes { get; private set; } = new List<VesselType>();   // validation on the service layer cause database cannot be accessed from here
 
     public Dock(CreateDockDto dto)
     {
-        ValidateInputs(dto.DockName, dto.Location, dto.Length, dto.Depth, dto.MaxDraft);
+        ValidateInputs(dto.DockName, dto.Location, dto.Length, dto.Depth, dto.MaxDraft, requireAllFields: true);
 
         DockID = Guid.NewGuid();
         DockName = dto.DockName;
@@ -89,31 +89,42 @@ public class Dock
             MaxDraft = dto.MaxDraft.Value;
     }
 
-    private void ValidateInputs(string? name, string? location, double? length, double? depth, double? maxDraft)
+    private void ValidateInputs(
+    string? name, 
+    string? location, 
+    double? length, 
+    double? depth, 
+    double? maxDraft, 
+    bool requireAllFields = false)
     {
-        if (name != null && string.IsNullOrWhiteSpace(name))
-            throw new ArgumentException("Dock name cannot be empty.");
+        if (requireAllFields || name != null)
+        {
+            if (string.IsNullOrWhiteSpace(name))
+                throw new ArgumentException("Dock name cannot be empty.");
+        }
 
-        if (location != null && string.IsNullOrWhiteSpace(location))
-            throw new ArgumentException("Location cannot be empty.");
+        if (requireAllFields || location != null)
+        {
+            if (string.IsNullOrWhiteSpace(location))
+                    throw new ArgumentException("Location cannot be empty.");
+    }
 
-        if (length.HasValue && length <= 0)
-            throw new ArgumentException("Length must be positive.");
+        if (requireAllFields || length.HasValue)
+        {
+            if (!length.HasValue || length <= 0)
+                throw new ArgumentException("Length must be positive.");
+        }
 
-        if (depth.HasValue && depth <= 0)
-            throw new ArgumentException("Depth must be positive.");
+        if (requireAllFields || depth.HasValue)
+        {
+            if (!depth.HasValue || depth <= 0)
+                throw new ArgumentException("Depth must be positive.");
+        }
 
-        if (maxDraft.HasValue && maxDraft <= 0)
-            throw new ArgumentException("Max draft must be positive.");
-
-        // If you want to enforce mandatory parameters in constructor (non-null), you can do that here:
-        if (name == null)
-            throw new ArgumentException("Dock name is required.");
-
-        if (location == null)
-            throw new ArgumentException("Location is required.");
-
-        if (!length.HasValue || !depth.HasValue || !maxDraft.HasValue)
-            throw new ArgumentException("Physical characteristics are required.");
+        if (requireAllFields || maxDraft.HasValue)
+        {
+            if (!maxDraft.HasValue || maxDraft <= 0)
+                throw new ArgumentException("Max draft must be positive.");
+        }
     }
 }
