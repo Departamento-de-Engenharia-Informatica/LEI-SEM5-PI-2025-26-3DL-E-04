@@ -1,4 +1,6 @@
-namespace PortManagement.Models
+using System;
+
+namespace PortManagement.Domain.Vessels
 {
     public class UpdateVesselDto
     {

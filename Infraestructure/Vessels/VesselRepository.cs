@@ -17,42 +17,51 @@ namespace PortManagement.Infrastructure.Vessels
             _context = context;
         }
 
-        public async Task<Vessel> GetByIMOAsync(string imo)
+        public async Task<Vessel?> GetByIMOAsync(string imo)
         {
+            if (string.IsNullOrWhiteSpace(imo))
+                return null;
+
             return await _context.Vessels
                 .Include(v => v.VesselType)
                 .Include(v => v.Owner)
-                .FirstOrDefaultAsync(v => v.IMO == imo);
+                .FirstOrDefaultAsync(v => v.IMO.Value == imo.Trim());
         }
 
-        public async Task<List<Vessel>> GetByTypeAsync(Guid vesselTypeId)
+        public async Task<List<Vessel>> GetByNameAsync(string name)
         {
+            if (string.IsNullOrWhiteSpace(name))
+                return new List<Vessel>();
+
             return await _context.Vessels
-                .Where(v => v.VesselType.Id.AsGuid() == vesselTypeId)
+                .Where(v => EF.Functions.Like(v.Name.Value, $"%{name.Trim()}%"))
                 .Include(v => v.VesselType)
                 .Include(v => v.Owner)
                 .ToListAsync();
         }
 
-        // New: Search vessels by optional filters combined
-        public async Task<List<Vessel>> SearchAsync(string? imo, Guid? vesselTypeId, Guid? ownerId)
+        public async Task<List<Vessel>> GetByOperatorAsync(Guid operatorId)
+        {
+            return await _context.Vessels
+                .Where(v => v.Owner.Id.AsGuid() == operatorId)
+                .Include(v => v.VesselType)
+                .Include(v => v.Owner)
+                .ToListAsync();
+        }
+
+        // ✅ 4. Combined search (IMO + Name + Operator)
+        public async Task<List<Vessel>> SearchAsync(string? imo, string? name, Guid? operatorId)
         {
             var query = _context.Vessels.AsQueryable();
 
             if (!string.IsNullOrWhiteSpace(imo))
-            {
-                query = query.Where(v => EF.Functions.Like(v.IMO, $"%{imo.Trim()}%"));
-            }
+                query = query.Where(v => EF.Functions.Like(v.IMO.Value, $"%{imo.Trim()}%"));
 
-            if (vesselTypeId.HasValue)
-            {
-                query = query.Where(v => v.VesselType.Id.AsGuid() == vesselTypeId.Value);
-            }
+            if (!string.IsNullOrWhiteSpace(name))
+                query = query.Where(v => EF.Functions.Like(v.Name.Value, $"%{name.Trim()}%"));
 
-            if (ownerId.HasValue)
-            {
-                query = query.Where(v => v.Owner.Id.AsGuid() == ownerId.Value);
-            }
+            if (operatorId.HasValue)
+                query = query.Where(v => v.Owner.Id.AsGuid() == operatorId.Value);
 
             return await query
                 .Include(v => v.VesselType)
