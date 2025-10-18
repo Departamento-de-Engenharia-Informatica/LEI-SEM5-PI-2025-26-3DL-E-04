@@ -19,16 +19,22 @@ namespace PortManagement.Infrastructure.Docks
 
         public async Task<List<Dock>> GetByNameAsync(string name)
         {
+            if (string.IsNullOrWhiteSpace(name))
+                return new List<Dock>();
+
             return await _context.Docks
-                .Where(d => d.DockName.Contains(name))
-                .Include(d => d.AllowedVesselTypes) 
+                .Where(d => EF.Functions.Like(d.DockName, $"%{name.Trim()}%"))
+                .Include(d => d.AllowedVesselTypes)
                 .ToListAsync();
         }
 
         public async Task<List<Dock>> GetByLocationAsync(string location)
         {
+            if (string.IsNullOrWhiteSpace(location))
+                return new List<Dock>();
+
             return await _context.Docks
-                .Where(d => d.DockLocation.Contains(location))
+                .Where(d => EF.Functions.Like(d.DockLocation, $"%{location.Trim()}%"))
                 .Include(d => d.AllowedVesselTypes)
                 .ToListAsync();
         }

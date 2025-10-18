@@ -1,5 +1,5 @@
 using System;
-using PortManagement.Domain.Shared;
+using DDDSample1.Domain.Shared;
 using Newtonsoft.Json;
 
 namespace PortManagement.Domain.Docks
