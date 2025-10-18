@@ -15,6 +15,9 @@ using DDDSample1.Domain.Categories;
 using DDDSample1.Domain.Products;
 using DDDSample1.Domain.Families;
 
+using LEI_SEM5_PI_2025_26_3DL_E_04.Data;
+using LEI_SEM5_PI_2025_26_3DL_E_04.Repositories;
+
 namespace DDDSample1
 {
     public class Startup
@@ -33,8 +36,12 @@ namespace DDDSample1
                 opt.UseInMemoryDatabase("DDDSample1DB")
                 .ReplaceService<IValueConverterSelector, StronglyEntityIdValueConverterSelector>());
 
+            services.AddDbContext<AppDbContext>(options =>
+                options.UseInMemoryDatabase("PortDB"));
+            services.AddScoped<IStorageAreaRepository, StorageAreaRepository>();
+
             ConfigureMyServices(services);
-            
+
 
             services.AddControllers().AddNewtonsoftJson();
         }
@@ -66,15 +73,15 @@ namespace DDDSample1
 
         public void ConfigureMyServices(IServiceCollection services)
         {
-            services.AddTransient<IUnitOfWork,UnitOfWork>();
+            services.AddTransient<IUnitOfWork, UnitOfWork>();
 
-            services.AddTransient<ICategoryRepository,CategoryRepository>();
+            services.AddTransient<ICategoryRepository, CategoryRepository>();
             services.AddTransient<CategoryService>();
 
-            services.AddTransient<IProductRepository,ProductRepository>();
+            services.AddTransient<IProductRepository, ProductRepository>();
             services.AddTransient<ProductService>();
 
-            services.AddTransient<IFamilyRepository,FamilyRepository>();
+            services.AddTransient<IFamilyRepository, FamilyRepository>();
             services.AddTransient<FamilyService>();
         }
     }
