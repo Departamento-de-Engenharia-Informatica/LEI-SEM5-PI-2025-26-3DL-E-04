@@ -1,7 +1,7 @@
 ﻿using Microsoft.AspNetCore;
 using Microsoft.AspNetCore.Hosting;
 
-namespace PortManagement
+namespace DDDSample1
 {
     public class Program
     {
@@ -15,4 +15,3 @@ namespace PortManagement
                 .UseStartup<Startup>();
     }
 }
-
