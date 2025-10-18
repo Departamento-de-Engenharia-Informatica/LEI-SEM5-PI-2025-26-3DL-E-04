@@ -3,9 +3,8 @@ using System.Collections.Generic;
 using System;
 using System.Threading.Tasks;
 
-using PortManagement.Services;
-using PortManagement.Models;
-using PortManagement.Exceptions;
+using PortManagement.Domain.Shared;
+using PortManagement.Domain.Docks
 
 namespace PortManagement.Controllers
 {
@@ -20,7 +19,26 @@ namespace PortManagement.Controllers
             _service = service;
         }
 
-        
+        // GET: api/Docks
+        [HttpGet]
+        public async Task<ActionResult<IEnumerable<DockDto>>> GetAll()
+        {
+            return await _service.GetAllAsync();
+        }
+
+        // GET: api/Docks/5
+        [HttpGet("{id}")]
+        public async Task<ActionResult<DockDto>> GetGetById(Guid id)
+        {
+            var cat = await _service.GetByIdAsync(new DockId(id));
+
+            if (cat == null)
+            {
+                return NotFound();
+            }
+
+            return cat;
+        }
 
         // POST: api/Docks
         [HttpPost]
