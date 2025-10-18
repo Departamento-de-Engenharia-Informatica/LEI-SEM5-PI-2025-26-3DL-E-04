@@ -1,4 +1,4 @@
-namespace LEI_SEM5_PI_2025_26_3DL_E_04.Models
+namespace PortManagement.Models
 {
     public class StorageArea
     {

@@ -1,10 +1,10 @@
 using System.Collections.Generic;
 using System.Linq;
 using System;
-using LEI_SEM5_PI_2025_26_3DL_E_04.Data;
-using LEI_SEM5_PI_2025_26_3DL_E_04.Models;
+using PortManagement.Data;
+using PortManagement.Models;
 
-namespace LEI_SEM5_PI_2025_26_3DL_E_04.Repositories
+namespace PortManagement.Repositories
 {
     public class StorageAreaRepository : IStorageAreaRepository
     {

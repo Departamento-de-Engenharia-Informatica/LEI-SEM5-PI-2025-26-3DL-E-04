@@ -15,8 +15,8 @@ using DDDSample1.Domain.Categories;
 using DDDSample1.Domain.Products;
 using DDDSample1.Domain.Families;
 
-using LEI_SEM5_PI_2025_26_3DL_E_04.Data;
-using LEI_SEM5_PI_2025_26_3DL_E_04.Repositories;
+using PortManagement.Data;
+using PortManagement.Repositories;
 
 namespace DDDSample1
 {
