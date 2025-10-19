@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using DDDSample1.Domain.Shared;
 
-namespace DDDNetCore.Domain.ShippingAgents
+namespace DDDSample1.Domain.ShippingAgents
 {
     public class ShippingAgentOrganization : Entity<ShippingAgentOrganizationId>, IAggregateRoot
     {

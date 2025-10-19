@@ -1,6 +1,6 @@
 using DDDSample1.Domain.Shared;
 
-namespace DDDNetCore.Domain.ShippingAgents
+namespace DDDSample1.Domain.ShippingAgents
 {
     public class TaxNumber : IValueObject
     {
