@@ -11,7 +11,7 @@ participant ":LogisticsOperatorMenu" as UI
 participant ":StaffMembersController" as CTRL
 participant ":StaffMemberService" as SVC
 participant ":PortManagementContext" as CTX
-participant ":StaffMember" as SM
+participant ":StaffMember" as SM 
 
 activate LO
     LO -> UI : requests to register a staff member

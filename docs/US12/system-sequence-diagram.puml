@@ -8,7 +8,7 @@ autonumber
 title System Sequence Diagram (SSD) - US2211
 
 actor "Logistics Operator" as LO
-participant ":System" as System
+participant ":System" as System 
 
 activate LO
 

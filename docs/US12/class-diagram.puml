@@ -9,7 +9,7 @@ title Class Diagram - US2211
 
 class LogisticsOperatorMenu {
     + registerStaffMember()
-    + deactivateStaffMember()
+    + deactivateStaffMember() 
 }
 
 class StaffMembersController {

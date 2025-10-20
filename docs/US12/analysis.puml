@@ -29,16 +29,16 @@ class StaffMember {
 
 class Qualification {
     Id
-    Code
+    Code 
     Name
 }
 
 note right of User
     Only users with profile "Logistics Operator"
-    [cite_start]can register and manage Staff Members. [cite: 177]
+    can register and manage Staff Members. 
 end note
 
 User "1" --> "0..*" StaffMember : manages
-[cite_start]StaffMember "0..*" -- "0..*" Qualification : has [cite: 79]
+StaffMember "0..*" -- "0..*" Qualification : has 
 
 @enduml
