@@ -1,11 +1,8 @@
-// En la carpeta /Controllers/StaffMembersController.cs
 using Microsoft.AspNetCore.Mvc;
-using PortManagement.Models;
-using PortManagement.Services;
-using System;
-using System.Threading.Tasks;
+using DDDSample.Domain.StaffMembers;
+using DDDSample.Domain.Shared;
 
-namespace PortManagement.Controllers
+namespace DDDSample.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
@@ -25,37 +22,45 @@ namespace PortManagement.Controllers
             try
             {
                 var staffMemberDto = await _service.CreateStaffMemberAsync(dto);
-                // Devuelve un código 201 Created con la ubicación del nuevo recurso y el recurso mismo.
+                // (Necesitarás un endpoint 'GetById' para que CreatedAtAction funcione)
                 return CreatedAtAction(nameof(GetStaffMemberById), new { id = staffMemberDto.Id }, staffMemberDto);
             }
-            catch (Exception ex)
+            catch (ArgumentException ex) // Ej. ID de cualificación inválido
             {
-                // Si algo va mal (ej. ID de cualificación inválido), devuelve un 400 Bad Request.
                 return BadRequest(new { message = ex.Message });
+            }
+            catch (InvalidOperationException ex) // Ej. Número mecanográfico duplicado
+            {
+                return Conflict(new { message = ex.Message }); // 409 Conflict
             }
         }
 
         // PUT: api/staffmembers/{id}/deactivate
         [HttpPut("{id}/deactivate")]
-        public async Task<IActionResult> DeactivateStaffMember(Guid id)
+        public async Task<ActionResult<StaffMemberDto>> DeactivateStaffMember(Guid id)
         {
-            var staffMemberDto = await _service.DeactivateStaffMemberAsync(id);
-
-            if (staffMemberDto == null)
+            try
             {
-                return NotFound(); // Si no se encuentra el ID, devuelve 404 Not Found.
+                var staffId = new StaffMemberId(id);
+                var staffMemberDto = await _service.DeactivateStaffMemberAsync(staffId);
+                return Ok(staffMemberDto);
             }
-
-            return Ok(staffMemberDto); // Devuelve 200 OK con el miembro actualizado.
+            catch (EntityNotFoundException ex)
+            {
+                return NotFound(new { message = ex.Message });
+            }
+            catch (InvalidOperationException ex) // Ej. "Ya está inactivo"
+            {
+                return Conflict(new { message = ex.Message });
+            }
         }
         
-        // GET: api/staffmembers/{id} - Endpoint de ejemplo para el CreatedAtAction
+        // (Aquí iría el endpoint GET para que funcione CreatedAtAction)
         [HttpGet("{id}")]
         public async Task<ActionResult<StaffMemberDto>> GetStaffMemberById(Guid id)
         {
-            // Aquí iría la lógica para buscar y devolver un miembro por su ID.
-            // Por ahora, es solo para que CreatedAtAction funcione.
-            return Ok(); // Placeholder
+            // (Esta lógica deberías implementarla en tu servicio)
+            return Ok(new { Message = "Endpoint 'GetById' no implementado, pero necesario para CreatedAtAction." });
         }
     }
 }
