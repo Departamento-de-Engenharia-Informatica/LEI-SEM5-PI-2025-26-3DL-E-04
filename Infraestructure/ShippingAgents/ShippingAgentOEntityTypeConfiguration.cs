@@ -15,7 +15,6 @@ namespace DDDSample1.Infrastructure.ShippingAgents
             builder.OwnsOne(b => b.LegalName, name => name.Property(n => n.Value).HasColumnName("LegalName"));
             builder.OwnsMany(b => b.AlternativeNames, names =>
             {
-                names.ToTable("AlternativeNames", SchemaNames.DDDSample1);
                 names.Property(n => n.Value).HasColumnName("Name");
             });
             builder.OwnsOne(b => b.Address, addr => addr.Property(a => a.Value).HasColumnName("Address"));

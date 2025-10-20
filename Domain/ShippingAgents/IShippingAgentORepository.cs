@@ -6,6 +6,6 @@ namespace DDDSample1.Domain.ShippingAgents
     public interface IShippingAgentORepository : IRepository<ShippingAgentOrganization, ShippingAgentOrganizationId>
     {
         Task<ShippingAgentOrganization> FindByIdAsync(ShippingAgentOrganizationId id);
-        Task AddAsync(ShippingAgentOrganization organization);
+        new Task AddAsync(ShippingAgentOrganization organization);
     }
 }

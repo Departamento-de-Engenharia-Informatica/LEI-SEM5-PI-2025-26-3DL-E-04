@@ -1,10 +1,11 @@
 using System.Threading.Tasks;
-using DDDSample1.Infrastructure;
+using DDDSample1.Infrastructure.Shared;
+using DDDSample1.Domain.ShippingAgents;
 using Microsoft.EntityFrameworkCore;
 
 namespace DDDSample1.Infrastructure.ShippingAgents
 {
-    public class ShippingAgentORepository : BaseRepository<ShippingAgentOrganization, ShippingAgentOrganizationId, DDDSample1DbContext>, IShippingAgentORepository
+    public class ShippingAgentORepository : BaseRepository<ShippingAgentOrganization, ShippingAgentOrganizationId>, IShippingAgentORepository
     {
         public ShippingAgentORepository(DDDSample1DbContext context) : base(context.ShippingAgentOrganizations)
         {
