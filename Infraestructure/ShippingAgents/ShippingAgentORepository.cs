@@ -1,26 +1,67 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
-using DDDSample1.Infrastructure.Shared;
 using DDDSample1.Domain.ShippingAgents;
+using DDDSample1.Infrastructure.Shared;
 using Microsoft.EntityFrameworkCore;
 
 namespace DDDSample1.Infrastructure.ShippingAgents
 {
-    public class ShippingAgentORepository : BaseRepository<ShippingAgentOrganization, ShippingAgentOrganizationId>, IShippingAgentORepository
+    public class ShippingAgentORepository : IShippingAgentORepository
     {
-        public ShippingAgentORepository(DDDSample1DbContext context) : base(context.ShippingAgentOrganizations)
+        private readonly DDDSample1DbContext _context;
+        private readonly DbSet<ShippingAgentOrganization> _objs;
+
+        public ShippingAgentORepository(DDDSample1DbContext context)
         {
+            _context = context ?? throw new ArgumentNullException(nameof(context));
+            _objs = context.ShippingAgentOrganizations ?? throw new ArgumentNullException(nameof(context.ShippingAgentOrganizations));
         }
 
-        public async Task<ShippingAgentOrganization> FindByIdAsync(ShippingAgentOrganizationId id)
+        public async Task<List<ShippingAgentOrganization>> GetAllAsync()
         {
-            return await DbSet
+            return await _objs
+                .Include(o => o.Representatives)
+                .ToListAsync();
+        }
+
+        public async Task<ShippingAgentOrganization> GetByIdAsync(ShippingAgentOrganizationId id)
+        {
+            return await _objs
                 .Include(o => o.Representatives)
                 .FirstOrDefaultAsync(o => o.Id == id);
         }
 
-        public async Task AddAsync(ShippingAgentOrganization organization)
+        public async Task<List<ShippingAgentOrganization>> GetByIdsAsync(List<ShippingAgentOrganizationId> ids)
         {
-            await DbSet.AddAsync(organization);
+            return await _objs
+                .Include(o => o.Representatives)
+                .Where(o => ids.Contains(o.Id))
+                .ToListAsync();
+        }
+
+        public async Task<ShippingAgentOrganization> AddAsync(ShippingAgentOrganization obj)
+        {
+            var entry = await _objs.AddAsync(obj);
+            return entry.Entity;
+        }
+
+        public void Remove(ShippingAgentOrganization obj)
+        {
+            _objs.Remove(obj);
+        }
+
+        public async Task<ShippingAgentOrganization> FindByIdAsync(ShippingAgentOrganizationId id)
+        {
+            return await _objs
+                .Include(o => o.Representatives)
+                .FirstOrDefaultAsync(o => o.Id == id);
+        }
+
+        Task IShippingAgentORepository.AddAsync(ShippingAgentOrganization organization)
+        {
+            return AddAsync(organization);
         }
     }
 }
