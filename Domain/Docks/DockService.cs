@@ -41,7 +41,7 @@ namespace PortManagement.Domain.Docks
         }
 
         // Add a new dock
-        public async Task<DockDto> AddAsync(CreateDockDto dto)
+        public async Task<DockDto> AddDockAsync(CreateDockDto dto)
         {
             var dock = new Dock(
                 new DockName(dto.DockName),
@@ -56,14 +56,14 @@ namespace PortManagement.Domain.Docks
                 dock.AllowVesselType(vt);
             }
 
-            await _dockRepository.AddAsync(dock);
+            await _dockRepository.AddDockAsync(dock);
             await _unitOfWork.CommitAsync();
 
             return ToDto(dock);
         }
 
         // Update an existing dock
-        public async Task<DockDto> UpdateAsync(UpdateDockDto dto, Guid id)
+        public async Task<DockDto> UpdateDockAsync(UpdateDockDto dto, Guid id)
         {
             var dock = await _dockRepository.GetByIdAsync(new DockId(id));
             if (dock == null)
@@ -92,17 +92,17 @@ namespace PortManagement.Domain.Docks
         }
 
         // Delete a dock
-        public async Task<DockDto> DeleteAsync(DockId id)
-        {
-            var dock = await _dockRepository.GetByIdAsync(id);
-            if (dock == null)
-                return null;
+        // public async Task<DockDto> DeleteAsync(DockId id)
+        // {
+        //     var dock = await _dockRepository.GetByIdAsync(id);
+        //     if (dock == null)
+        //         return null;
 
-            _dockRepository.Remove(dock);
-            await _unitOfWork.CommitAsync();
+        //     _dockRepository.Remove(dock);
+        //     await _unitOfWork.CommitAsync();
 
-            return ToDto(dock);
-        }
+        //     return ToDto(dock);
+        // }
 
         // Helper method: validate vessel type IDs and get entities
         private async Task<List<VesselType>> ValidateAndGetVesselTypesAsync(List<Guid> vesselTypeIds)
