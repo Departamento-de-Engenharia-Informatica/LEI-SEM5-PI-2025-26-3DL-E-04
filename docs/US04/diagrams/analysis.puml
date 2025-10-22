@@ -1,0 +1,49 @@
+@startuml
+skinparam monochrome true
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+
+title Analysis - US230
+
+hide circle
+hide methods
+
+top to bottom direction
+
+class User {
+    userId
+    profile
+    permissions
+}
+
+class Dock {
+    dockId
+    dockName
+    location
+    length
+    depth 
+    maxDraft
+     AllowedVesselTypes
+}
+
+class VesselType {
+    typeId
+    typeName
+    typeDescription
+    typeCapacity
+    maxBays
+    maxRows
+    maxTiers
+}
+
+note right of User
+  Only users with profile "Port Officer Authority"
+  can register and update Docks.
+end note
+
+User "1" --> "0.." Dock : manages
+Dock "1.." --> "0.." VesselType : allows
+' Dock "*" --> "*" VesselType : allows
+
+@enduml
