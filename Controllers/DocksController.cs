@@ -4,7 +4,7 @@ using System;
 using System.Threading.Tasks;
 
 using PortManagement.Domain.Shared;
-using PortManagement.Domain.Docks
+using PortManagement.Domain.Docks;
 
 namespace PortManagement.Controllers
 {
@@ -28,16 +28,27 @@ namespace PortManagement.Controllers
 
         // GET: api/Docks/5
         [HttpGet("{id}")]
-        public async Task<ActionResult<DockDto>> GetGetById(Guid id)
+        public async Task<ActionResult<DockDto>> GetById(Guid id)
         {
-            var cat = await _service.GetByIdAsync(new DockId(id));
+            var dock = await _service.GetByIdAsync(new DockId(id));
 
-            if (cat == null)
+            if (dock == null)
             {
                 return NotFound();
             }
 
-            return cat;
+            return dock;
+        }
+        
+        // GET: api/Docks?name=abc&location=xyz&vesselTypeId=guid
+        [HttpGet]
+        public async Task<ActionResult<IEnumerable<DockDto>>> GetFiltered(
+            [FromQuery] string? name,
+            [FromQuery] string? location,
+            [FromQuery] Guid? vesselTypeId)
+        {
+            var docks = await _service.SearchAsync(name, location, vesselTypeId);
+            return Ok(docks);
         }
 
         // POST: api/Docks
@@ -52,7 +63,7 @@ namespace PortManagement.Controllers
         
         // PUT: api/Docks/5
         [HttpPut("{id}")]
-        public async Task<ActionResult<DockDto>> UpdateDockAsync(Guid id, DockDto dto)
+        public async Task<ActionResult<DockDto>> UpdateDockAsync(UpdateDockDto dto, Guid id)
         {
             if (id != dto.Id)
             {
@@ -77,57 +88,4 @@ namespace PortManagement.Controllers
     }
 }
 
-        // // Inactivate: api/Docks/5  (DO WE NEED THAT???)
-        // [HttpDelete("{id}")]
-        // public async Task<ActionResult<DockDto>> SoftDelete(Guid id)
-        // {
-        //     var dock = await _service.InactivateAsync(id);
-
-        //     if (dock == null)
-        //     {
-        //         return NotFound();
-        //     }
-
-        //     return Ok(dock);
-        // }
         
-        // // DELETE: api/Docks/5
-        // [HttpDelete("{id}/hard")]
-        // public async Task<ActionResult<DockDto>> HardDelete(Guid id)
-        // {
-        //     try
-        //     {
-        //         var dock = await _service.DeleteAsync(id);
-
-        //         if (dock == null)
-        //         {
-        //             return NotFound();
-        //         }
-
-        //         return Ok(dock);
-        //     }
-        //     catch (BusinessRuleValidationException ex)
-        //     {
-        //         return BadRequest(new { Message = ex.Message });
-        //     }
-        // }
- // // GET: api/Docks (all)
-        // [HttpGet]
-        // public async Task<ActionResult<IEnumerable<DockDto>>> GetAll()
-        // {
-        //     return await _service.GetAllAsync();
-        // }
-
-        // // GET: api/Docks/5 (specific id)
-        // [HttpGet("{id}")]
-        // public async Task<ActionResult<DockDto>> GetById(Guid id)
-        // {
-        //     var dock = await _service.GetByIdAsync(id);
-
-        //     if (dock == null)
-        //     {
-        //         return NotFound();
-        //     }
-
-        //     return dock;
-        // }
