@@ -18,7 +18,7 @@ namespace PortManagement.Domain.Docks
         public Dock(
             DockName dockName, 
             DockLocation dockLocation, 
-            Double depth, 
+            Depth depth, 
             Length length, 
             MaxDraft maxDraft)
         {
