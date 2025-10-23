@@ -1,6 +1,6 @@
 using System;
 
-namespace PortManagement.Domain.Vessels
+namespace DDDSample1.Domain.Vessels
 {
     public class CreateVesselDto
     {

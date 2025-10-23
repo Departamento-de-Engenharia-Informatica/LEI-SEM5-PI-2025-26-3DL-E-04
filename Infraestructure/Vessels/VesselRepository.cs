@@ -5,6 +5,8 @@ using System.Threading.Tasks;
 using Microsoft.EntityFrameworkCore;
 using DDDSample1.Domain.Vessels;
 using DDDSample1.Domain.Shared;
+using DDDSample1.Infrastructure.Shared;
+//using DDDSample1.Domain.VesselTypes;
 
 namespace DDDSample1.Infrastructure.Vessels
 {
@@ -14,10 +16,35 @@ namespace DDDSample1.Infrastructure.Vessels
 
         public VesselRepository(DDDSample1DbContext context) : base(context.Vessels)
         {
-            _context = context;
+            _context = context ?? throw new ArgumentNullException(nameof(context));
         }
 
-        public async Task<Vessel?> GetByIMOAsync(string imo)
+        public async Task<List<Vessel>> GetAllVesselsAsync()
+        {
+            return await _context.Vessels
+                .Include(v => v.VesselType)
+                .Include(v => v.Owner)
+                .ToListAsync();
+        }
+
+        public async Task<List<Vessel>> GetVesselByTypeAsync(Guid vesselTypeId)
+        {
+        return await _context.Vessels
+            .Where(v => v.VesselType.Id.AsGuid() == vesselTypeId)
+            .Include(v => v.VesselType)
+            .Include(v => v.Owner)
+            .ToListAsync();
+        }
+
+
+        public async Task<Vessel> GetVesselByIdAsync(VesselId id)
+        {
+            return await _context.Vessels
+                .Include(v => v.VesselType)
+                .Include(v => v.Owner)
+                .FirstOrDefaultAsync(v => v.Id == id);
+        }
+        public async Task<Vessel> GetVesselByIMOAsync(string imo)
         {
             if (string.IsNullOrWhiteSpace(imo))
                 return null;
@@ -28,7 +55,7 @@ namespace DDDSample1.Infrastructure.Vessels
                 .FirstOrDefaultAsync(v => v.IMO.Value == imo.Trim());
         }
 
-        public async Task<List<Vessel>> GetByNameAsync(string name)
+        public async Task<List<Vessel>> GetVesselByNameAsync(string name)
         {
             if (string.IsNullOrWhiteSpace(name))
                 return new List<Vessel>();
@@ -40,7 +67,7 @@ namespace DDDSample1.Infrastructure.Vessels
                 .ToListAsync();
         }
 
-        public async Task<List<Vessel>> GetByOwnerAsync(Guid ownerId)
+        public async Task<List<Vessel>> GetVesselByOwnerAsync(Guid ownerId)
         {
             return await _context.Vessels
                 .Where(v => v.Owner.Id.AsGuid() == ownerId)
@@ -66,5 +93,7 @@ namespace DDDSample1.Infrastructure.Vessels
                 .Include(v => v.Owner)
                 .ToListAsync();
         }
+
+
     }
 }

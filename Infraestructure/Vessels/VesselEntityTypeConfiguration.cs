@@ -1,18 +1,17 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using PortManagement.Domain.Docks;
+using DDDSample1.Domain.Vessels;
+//using DDDSample1.Domain.Docks;
 
-namespace PortManagement.Infrastructure.Vessels
+namespace DDDSample1.Infrastructure.Vessels
 {
     internal class VesselEntityTypeConfiguration : IEntityTypeConfiguration<Vessel>
     {
         public void Configure(EntityTypeBuilder<Vessel> builder)
         {
-            // cf. https://www.entityframeworktutorial.net/efcore/fluent-api-in-entity-framework-core.aspx
-            
-            //builder.ToTable("Docks", SchemaNames.PortManagement);
+            builder.ToTable("Vessels", SchemaNames.DDDSample1);
             builder.HasKey(b => b.Id);
-            //builder.Property<bool>("_active").HasColumnName("Active");
+            
         }
     }
 }

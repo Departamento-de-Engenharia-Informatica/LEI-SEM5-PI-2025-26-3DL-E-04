@@ -1,7 +1,6 @@
 using System;
-using PortManagement.Domain.VesselTypes;
 
-namespace PortManagement.Domain.Vessels
+namespace DDDSample1.Domain.Vessels
 {
     public class VesselDto
     {
