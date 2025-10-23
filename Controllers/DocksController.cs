@@ -3,10 +3,10 @@ using System.Collections.Generic;
 using System;
 using System.Threading.Tasks;
 
-using PortManagement.Domain.Shared;
-using PortManagement.Domain.Docks;
+using DDDSample1.Domain.Shared;
+using DDDSample1.Domain.Docks;
 
-namespace PortManagement.Controllers
+namespace DDDSample1.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
@@ -37,11 +37,11 @@ namespace PortManagement.Controllers
                 return NotFound();
             }
 
-            return dock;
+            return Ok(dock);
         }
         
         // GET: api/Docks?name=abc&location=xyz&vesselTypeId=guid
-        [HttpGet]
+        [HttpGet("search")]
         public async Task<ActionResult<IEnumerable<DockDto>>> GetFiltered(
             [FromQuery] string? name,
             [FromQuery] string? location,
@@ -72,7 +72,7 @@ namespace PortManagement.Controllers
 
             try
             {
-                var dock = await _service.UpdateDockAsync(id, dto);
+                var dock = await _service.UpdateDockAsync(dto, id);
                 
                 if (dock == null)
                 {
