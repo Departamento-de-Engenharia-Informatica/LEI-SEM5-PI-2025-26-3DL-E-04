@@ -1,4 +1,4 @@
-namespace PortManagement.Domain.Docks
+namespace DDDSample1.Domain.Docks
 {
     public class CreateDockDto
     {

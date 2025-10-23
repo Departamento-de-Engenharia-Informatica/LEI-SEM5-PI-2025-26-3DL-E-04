@@ -1,6 +1,6 @@
-using PortManagement.Domain.Shared;
+using DDDSample1.Domain.Shared;
 
-namespace PortManagement.Domain.Docks
+namespace DDDSample1.Domain.Docks
 {
     public interface IDockRepository : IRepository<Dock, DockId>
     {

@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace PortManagement.Models
+namespace DDDSample1.Models
 {
     public class UpdateDockDto 
     {       

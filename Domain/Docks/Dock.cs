@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
 using DDDSample1.Domain.Shared;
-using PortManagement.Domain.VesselTypes; 
+using DDDSample1.Domain.VesselTypes; 
 
-namespace PortManagement.Domain.Docks
+namespace DDDSample1.Domain.Docks
 {
     public class Dock : Entity<DockId>, IAggregateRoot
     {
@@ -55,7 +55,7 @@ namespace PortManagement.Domain.Docks
         }
 
 
-        public void AllowVesselType(VesselType vesselType)
+        public void AllowVesselType(VesselType vesselType) // checking for the duplicates
         {
             if (!this.AllowedVesselTypes.Contains(vesselType))
                 this.AllowedVesselTypes.Add(vesselType);

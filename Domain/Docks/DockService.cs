@@ -3,9 +3,9 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using DDDSample1.Domain.Shared;
-using PortManagement.Domain.VesselTypes;
+using DDDSample1.Domain.VesselTypes;
 
-namespace PortManagement.Domain.Docks
+namespace DDDSample1.Domain.Docks
 {
     public class DockService
     {
