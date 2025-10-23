@@ -1,10 +1,11 @@
 using System;
 using System.Collections.Generic;
 using DDDSample1.Domain.Shared;
-using PortManagement.Domain.Vessels;
-using PortManagement.Domain.ShippingAgentOrganization;
+using DDDSample1.Domain.Vessels;
+using DDDSample1.Domain.ShippingAgentOrganization;
+using System.Linq;
 
-namespace PortManagement.Domain.VesselVisitNotifications
+namespace DDDSample1.Domain.VesselVisitNotifications
 {
     public class VesselVisitNotification : Entity<VesselVisitNotificationId>, IAggregateRoot
     {
@@ -32,7 +33,7 @@ namespace PortManagement.Domain.VesselVisitNotifications
                 throw new BusinessRuleValidationException("Vessel is required.");
             if (submittedBy == null)
                 throw new BusinessRuleValidationException("Submitted by is required.");
-            if (eta < DateTime.Now)
+            if (eta <= DateTime.Now)
                 throw new BusinessRuleValidationException("ETA must be in the future.");
             if (etd < eta)
                 throw new BusinessRuleValidationException("ETD must be after ETA.");
@@ -42,7 +43,7 @@ namespace PortManagement.Domain.VesselVisitNotifications
             Id = new VesselVisitNotificationId(Guid.NewGuid());
             Vessel = vessel;
             SubmittedBy = submittedBy;
-            Status = VisitStatus.Submitted();
+            Status = VisitStatus.InProgress();
             ETA = eta;
             ETD = etd;
             CargoManifests = cargoManifests;

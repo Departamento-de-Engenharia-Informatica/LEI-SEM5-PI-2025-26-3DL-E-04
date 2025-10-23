@@ -1,6 +1,6 @@
-using DDDSample1.Domain.Shared
+using DDDSample1.Domain.Shared;
 
-namespace PortManagement.Domain.VesselVisitNotifications
+namespace DDDSample1.Domain.VesselVisitNotifications
 {
     public class CrewMember : IValueObject
     {

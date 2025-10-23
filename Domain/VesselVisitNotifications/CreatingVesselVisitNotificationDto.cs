@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace PortManagement.Domain.VesselVisitNotifications
+namespace DDDSample1.Domain.VesselVisitNotifications
 {
     public class CreatingVesselVisitNotificationDto
         {

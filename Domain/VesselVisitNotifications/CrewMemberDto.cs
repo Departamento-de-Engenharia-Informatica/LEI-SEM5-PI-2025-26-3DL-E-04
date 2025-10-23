@@ -1,4 +1,4 @@
-namespace PortManagement.Domain.VesselVisitNotifications
+namespace DDDSample1.Domain.VesselVisitNotifications
 {
     public class CrewMemberDto
     {

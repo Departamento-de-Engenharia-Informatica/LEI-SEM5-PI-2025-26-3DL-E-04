@@ -2,7 +2,7 @@ using DDDSample1.Domain.Shared;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace PortManagement.Domain.VesselVisitNotifications
+namespace DDDSample1.Domain.VesselVisitNotifications
 {
     public class CargoManifest : IValueObject
     {
@@ -21,7 +21,7 @@ namespace PortManagement.Domain.VesselVisitNotifications
                 throw new BusinessRuleValidationException("Manifest type must be 'Loading' or 'Unloading'.");
 
             if (containers == null || !containers.Any())
-                throw new BusinessRuleValidationException("Cargo manifest must contatin at least one container.");
+                throw new BusinessRuleValidationException("Cargo manifest must contain at least one container.");
 
             ManifestType = manifestType;
             Containers = containers;
