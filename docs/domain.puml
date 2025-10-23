@@ -78,11 +78,7 @@ package "<<Aggregate>> Facility" {
 package "<<Aggregate>> Dock" {
     class Dock <<Entity>> <<Root>> {
     }
-    class dockId <<ValueObject>> {
-    }
     class dockName <<ValueObject>> {
-    }
-    class location <<ValueObject>> {
     }
     class length <<ValueObject>> {
     }
@@ -90,9 +86,7 @@ package "<<Aggregate>> Dock" {
     }
     class maxDraft <<ValueObject>> {
     }
-    Dock "1" *-- "1" dockId
     Dock "1" *-- "1" dockName
-    Dock "1" *-- "1" location
     Dock "1" *-- "1" length
     Dock "1" *-- "1" depth
     Dock "1" *-- "1" maxDraft
@@ -332,7 +326,7 @@ Facility <|-- Dock
 Facility <|-- StorageArea
 StorageArea "1" *-- "0..*" Dock : serves >
 StorageArea "1" *-- "0..*" Distance : toDocks
-Dock "1" *-- "1..*" VesselType : allowedTypes >
+Dock "1" *-- "0..*" VesselType : allowedTypes >
 PhysicalResource "1" -- "0..1" Facility : assignedTo >
 PhysicalResource "1" *-- "1..*" Qualification : requires >
 HumanResource "1" *-- "1..*" Qualification :  >
