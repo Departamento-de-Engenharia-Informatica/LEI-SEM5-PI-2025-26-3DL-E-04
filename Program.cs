@@ -15,4 +15,3 @@ namespace PortManagement
                 .UseStartup<Startup>();
     }
 }
-
