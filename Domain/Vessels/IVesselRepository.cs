@@ -1,6 +1,6 @@
 using DDDSample1.Domain.Shared;
 
-namespace PortManagement.Domain.Vessels
+namespace DDDSample1.Domain.Vessels
 {
     public interface IVesselRepository : IRepository<Vessel, VesselId>
     {
@@ -9,9 +9,9 @@ namespace PortManagement.Domain.Vessels
 
         // Add these methods for name and operator searches:
         Task<List<Vessel>> GetByNameAsync(string name);
-        Task<List<Vessel>> GetByOperatorAsync(string operatorName);
+        Task<List<Vessel>> GetByOperatorAsync(Guid ownerId);
 
         // Or, for flexibility, a single search method with optional parameters:
-        Task<List<Vessel>> SearchAsync(string? imo, string? name, string? operatorName);
+        Task<List<Vessel>> SearchAsync(string? imo, string? name, Guid ownerId);
     }
 }

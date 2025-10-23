@@ -3,16 +3,16 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.EntityFrameworkCore;
-using PortManagement.Domain.Vessels;
-using PortManagement.Domain.Shared;
+using DDDSample1.Domain.Vessels;
+using DDDSample1.Domain.Shared;
 
-namespace PortManagement.Infrastructure.Vessels
+namespace DDDSample1.Infrastructure.Vessels
 {
     public class VesselRepository : BaseRepository<Vessel, VesselId>, IVesselRepository
     {
-        private readonly PortManagementDbContext _context;
+        private readonly DDDSample1DbContext _context;
 
-        public VesselRepository(PortManagementDbContext context) : base(context.Vessels)
+        public VesselRepository(DDDSample1DbContext context) : base(context.Vessels)
         {
             _context = context;
         }
@@ -34,23 +34,21 @@ namespace PortManagement.Infrastructure.Vessels
                 return new List<Vessel>();
 
             return await _context.Vessels
-                .Where(v => EF.Functions.Like(v.Name.Value, $"%{name.Trim()}%"))
+                .Where(v => EF.Functions.Like(v.VesselName.Value, $"%{name.Trim()}%"))
                 .Include(v => v.VesselType)
                 .Include(v => v.Owner)
                 .ToListAsync();
         }
 
-        public async Task<List<Vessel>> GetByOperatorAsync(Guid operatorId)
+        public async Task<List<Vessel>> GetByOwnerAsync(Guid ownerId)
         {
             return await _context.Vessels
-                .Where(v => v.Owner.Id.AsGuid() == operatorId)
+                .Where(v => v.Owner.Id.AsGuid() == ownerId)
                 .Include(v => v.VesselType)
                 .Include(v => v.Owner)
                 .ToListAsync();
         }
-
-        // ✅ 4. Combined search (IMO + Name + Operator)
-        public async Task<List<Vessel>> SearchAsync(string? imo, string? name, Guid? operatorId)
+        public async Task<List<Vessel>> SearchAsync(string? imo, string? name, Guid? ownerId)
         {
             var query = _context.Vessels.AsQueryable();
 
@@ -58,10 +56,10 @@ namespace PortManagement.Infrastructure.Vessels
                 query = query.Where(v => EF.Functions.Like(v.IMO.Value, $"%{imo.Trim()}%"));
 
             if (!string.IsNullOrWhiteSpace(name))
-                query = query.Where(v => EF.Functions.Like(v.Name.Value, $"%{name.Trim()}%"));
+                query = query.Where(v => EF.Functions.Like(v.VesselName.Value, $"%{name.Trim()}%"));
 
-            if (operatorId.HasValue)
-                query = query.Where(v => v.Owner.Id.AsGuid() == operatorId.Value);
+            if (ownerId.HasValue)
+                query = query.Where(v => v.Owner.Id.AsGuid() == ownerId.Value);
 
             return await query
                 .Include(v => v.VesselType)
