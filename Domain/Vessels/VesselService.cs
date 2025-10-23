@@ -1,23 +1,32 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Threading.Task;
+using System.Threading.Tasks;
 using DDDSample1.Domain.Shared;
-using PortManagementSystem.Domain.Vessels;
-using PortManagement.Domain.VesselTypes;
-using PortManagement.Domain.ShippingAgentOrganization;
+using DDDSample1.Domain.Vessels;
+using DDDSample1.Domain.VesselTypes;
+using DDDSample1.Domain.ShippingAgentOrganization;
+using DDDSample1.Infrastructure.Vessels;
 
-namespace PortManagement.Domain.Vessels
+namespace DDDSample1.Domain.Vessels
 {
     public class VesselService
     {
         private readonly IUnitOfWork _unitOfWork;
-        private readonly IvesselRepository _vesselRepository;
+        private readonly IVesselRepository _vesselRepository;
+        private readonly IVesselTypeRepository _vesselTypeRepository;
+        private readonly IShippingAgentORepository _shippingAgentORepository;
 
-        public VesselService(IUnitOfWork unitOfWork, IvesselRepository vesselRepository)
+        public VesselService(
+            IUnitOfWork unitOfWork,
+            IVesselRepository vesselRepository,
+            IVesselTypeRepository vesselTypeRepository,
+            IShippingAgentORepository shippingAgentORepository)
         {
             _unitOfWork = unitOfWork;
             _vesselRepository = vesselRepository;
+            _vesselTypeRepository = vesselTypeRepository;
+            _shippingAgentORepository = shippingAgentORepository;
         }
 
         private VesselDto ToDto(Vessel vessel)
@@ -25,23 +34,10 @@ namespace PortManagement.Domain.Vessels
             return new VesselDto
             {
                 Id = vessel.Id.AsGuid(),
-                IMO = vessel.IMO.AsInt(),
+                IMO = vessel.IMO.Value,
                 vesselName = vessel.VesselName.Value,
-                vesselType = new VesselTypeDto
-                {
-                    Id = vessel.VesselType.Id.AsGuid(),
-                    Name = vessel.VesselType.Name,
-                    Description = vessel.VesselType.Description,
-                    Capacity = vessel.VesselType.Capacity,
-                    MaxRows = vessel.VesselType.Constraints.MaxRows,
-                    MaxBays = vessel.VesselType.Constraints.MaxBays,
-                    MaxTiers = vessel.VesselType.Constraints.MaxTiers,
-                },
-                Owner = new ShippingAgentOrganizationDto
-                {
-                    Id = vessel.Owner.Id.AsGuid(),
-                    Name = vessel.Owner.Name
-                }
+                OwnerId = vessel.Owner.Id.AsGuid().
+                VesselTypeId = vessel.VesselType.Id.AsGuid()
             };
         }
 
@@ -69,13 +65,22 @@ namespace PortManagement.Domain.Vessels
             return ToDto(vessel);
         }
 
-        public async Task<VesselDto> AddAsync(CreateVesselDto dto)
+        public async Task<VesselDto> AddVesselAsync(CreateVesselDto dto)
         {
+
+            var vesselType = await _vesselTypeRepository.GetByIdAsync(new VesselTypeId(dto.VesselTypeId));
+            if (vesselType == null)
+                throw new BusinessRuleValidationException("Vessel type not found.");
+
+            var owner = await _shippingAgentORepository.GetByIdAsync(new ShippingAgentOrganizationId(dto.OwnerId));
+            if (owner == null)
+                throw new BusinessRuleValidationException("Shipping agent organization not found.");
+        
             var vessel = new Vessel(
                 new IMO(dto.IMO),
                 new VesselName(dto.VesselName),
-                null, // VesselType - to be added later
-                null // Owner - to be added later
+                vesselType,
+                owner
             );
 
             await _vesselRepository.AddAsync(vessel);
@@ -84,30 +89,35 @@ namespace PortManagement.Domain.Vessels
             return ToDto(vessel);
         }
 
-        public async Task<VesselDto> UpdateAsync(Guid id, UpdateVesselDto dto)
+        public async Task<VesselDto> UpdateVesselAsync(Guid id, UpdateVesselDto dto)
         {
             var vessel = await _vesselRepository.GetByIdAsync(new VesselId(id));
             if (vessel == null)
                 return null;
 
-            if (!string.IsNullOrEmpty(dto.VesselName))
-                vessel.UpdateVessel(new VesselName(dto.VesselName), null);
+            ShippingAgentOrganization newOwner = null;
+            if (dto.OwnerId.HasValue)
+            {
+                newOwner = await _shippingAgentORepository.GetByIdAsync(new ShippingAgentOrganizationId(dto.OwnerId.Value));
+                if (newOwner == null)
+                    throw new BusinessRuleValidationException("Shipping agent organization not found.");
+            }
+
+            vessel.UpdateVessel(
+                !string.IsNullOrEmpty(dto.VesselName) ? new VesselName(dto.VesselName) : null,
+                newOwner
+                );
+
         
-        await _unitOfWork.CommitAsync();
-
-        return ToDto(vessel);
-        }
-
-        public async Task<VesselDto> DeleteAsync(Guid id)
-        {
-            var vessel = await _vesselRepository.GetByIdAsync(new VesselId(id));
-            if (vessel == null)
-                return null;
-            
-            _vesselRepository.Remove(vessel);
             await _unitOfWork.CommitAsync();
 
             return ToDto(vessel);
+        }
+
+        public async Task<List<VesselDto>> SearchAsync(string? imo, string? name, Guid ownerId)
+        {
+            var vessels = await _vesselRepository.SearchAsync(imo, name, ownerId);
+            return vessels.Select(ToDto).ToList();
         }
     }
 }
