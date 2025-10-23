@@ -45,13 +45,13 @@ namespace DDDSample1.Domain.Docks
                 DockLocation = dockLocation;
 
             if (depth != null)
-                Depth = depth.Value;
+                Depth = depth;
 
             if (length != null)
-                Length = length.Value;
+                Length = length;
 
             if (maxDraft != null)
-                MaxDraft = maxDraft.Value;
+                MaxDraft = maxDraft;
         }
 
 

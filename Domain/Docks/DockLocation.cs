@@ -1,6 +1,6 @@
 using DDDSample1.Domain.Shared;
 
-namespace DDDNetCore.Domain.Docks
+namespace DDDSample1.Domain.Docks
 {
     public class DockLocation : IValueObject
     {

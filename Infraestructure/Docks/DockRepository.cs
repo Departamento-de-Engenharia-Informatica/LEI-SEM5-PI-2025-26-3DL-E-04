@@ -4,6 +4,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.EntityFrameworkCore;
 using DDDSample1.Domain.Docks;
+using DDDSample1.Infrastructure.Shared;
 using DDDSample1.Domain.VesselTypes;
 
 namespace DDDSample1.Infrastructure.Docks
@@ -14,8 +15,24 @@ namespace DDDSample1.Infrastructure.Docks
 
         public DockRepository(DDDSample1DbContext context) : base(context.Docks)
         {
-            _context = context;
+            _context = context ?? throw new ArgumentNullException(nameof(context));
         }
+
+        public async Task<List<Dock>> GetAllDocksAsync()
+        {
+            return await _context.Docks
+            .Include(d => d.AllowedVesselTypes)
+            .ToListAsync();
+        }
+
+        public async Task<Dock> GetDockByIdAsync(DockId id)
+        {
+            return await _context.Docks
+            .Include(d => d.AllowedVesselTypes)
+            .FirstOrDefaultAsync(d => d.Id == id);
+        }
+
+
 
         public async Task<List<Dock>> GetByNameAsync(string name)
         {
@@ -23,7 +40,7 @@ namespace DDDSample1.Infrastructure.Docks
                 return new List<Dock>();
 
             return await _context.Docks
-                .Where(d => EF.Functions.Like(d.DockName, $"%{name.Trim()}%"))
+                .Where(d => EF.Functions.Like(d.DockName.Value, $"%{name.Trim()}%"))
                 .Include(d => d.AllowedVesselTypes)
                 .ToListAsync();
         }
@@ -34,7 +51,7 @@ namespace DDDSample1.Infrastructure.Docks
                 return new List<Dock>();
 
             return await _context.Docks
-                .Where(d => EF.Functions.Like(d.DockLocation, $"%{location.Trim()}%"))
+                .Where(d => EF.Functions.Like(d.DockLocation.Value, $"%{location.Trim()}%"))
                 .Include(d => d.AllowedVesselTypes)
                 .ToListAsync();
         }
@@ -53,10 +70,10 @@ namespace DDDSample1.Infrastructure.Docks
             var query = _context.Docks.AsQueryable();
 
             if (!string.IsNullOrWhiteSpace(name))
-                query = query.Where(d => EF.Functions.Like(d.DockName, $"%{name.Trim()}%"));
+                query = query.Where(d => EF.Functions.Like(d.DockName.Value, $"%{name.Trim()}%"));
 
             if (!string.IsNullOrWhiteSpace(location))
-                query = query.Where(d => EF.Functions.Like(d.DockLocation, $"%{location.Trim()}%"));
+                query = query.Where(d => EF.Functions.Like(d.DockLocation.Value, $"%{location.Trim()}%"));
 
             if (vesselTypeId.HasValue)
                 query = query.Where(d => d.AllowedVesselTypes.Any(vt => vt.Id.AsGuid() == vesselTypeId.Value));

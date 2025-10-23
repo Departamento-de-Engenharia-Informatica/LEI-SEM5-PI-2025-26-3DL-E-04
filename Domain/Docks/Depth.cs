@@ -6,7 +6,7 @@ namespace DDDSample1.Domain.Docks
     {
         public double Value { get; }
 
-        public Depth(string value)
+        public Depth(double value)
         {
            if (value <= 0) // upper limit?
                 throw new BusinessRuleValidationException("Dock depth must be greater than 0.");

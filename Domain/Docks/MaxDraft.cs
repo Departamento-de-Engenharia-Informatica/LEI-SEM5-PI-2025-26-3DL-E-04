@@ -6,7 +6,7 @@ namespace DDDSample1.Domain.Docks
     {
         public double Value { get; }
 
-        public MaxDraft(string value)
+        public MaxDraft(double value)
         {
            if (value <= 0) // upper limit?
                 throw new BusinessRuleValidationException("Dock maximum draft must be greater than 0.");
