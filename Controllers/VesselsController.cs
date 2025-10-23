@@ -2,9 +2,9 @@ using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
-using PortManagement.Domain.Vessels;
+using DDDSample1.Domain.Vessels;
 
-namespace PortManagement.Controllers
+namespace DDDSample1.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
@@ -39,7 +39,7 @@ namespace PortManagement.Controllers
                 var vessel = await _service.GetByIdAsync(id);
                 if (vessel == null)
                     return NotFound();
-                
+
                 return Ok(vessel);
             }
             catch (Exception ex)
@@ -48,29 +48,31 @@ namespace PortManagement.Controllers
             }
         }
 
-        [HttpGet("search/imo/{imo}")]
-        public async Task<ActionResult<VesselDto>> GetByIMO(string imo)
+        // GET: api/Docks?name=abc&location=xyz&vesselTypeId=guid
+        [HttpGet("search")]
+        public async Task<ActionResult<IEnumerable<VesselDto>>> GetFiltered(
+            [FromQuery] string? imo,
+            [FromQuery] string? name,
+            [FromQuery] Guid? ownerId)
         {
             try
             {
-                var vessel = await _service.GetByIMOAsync(imo);
-                if (vessel == null)
-                    return NotFound();
-                
-                return Ok(vessel);
+                var vessels = await _service.SearchAsync(imo, name, ownerId);
+                return Ok(vessels);
             }
             catch (Exception ex)
             {
                 return BadRequest(new { Message = ex.Message });
             }
         }
+
 
         [HttpPost]
-        public async Task<ActionResult<VesselDto>> Create([FromBody] CreateVesselDto dto)
+        public async Task<ActionResult<VesselDto>> CreateVesselAsync(CreateVesselDto dto)
         {
             try
             {
-                var vessel = await _service.AddAsync(dto);
+                var vessel = await _service.AddVesselAsync(dto);
                 return CreatedAtAction(nameof(GetById), new { id = vessel.Id }, vessel);
             }
             catch (Exception ex)
@@ -80,11 +82,11 @@ namespace PortManagement.Controllers
         }
 
         [HttpPut("{id}")]
-        public async Task<ActionResult<VesselDto>> Update(Guid id, [FromBody] UpdateVesselDto dto)
+        public async Task<ActionResult<VesselDto>> UpdateVesselAsync(Guid id, UpdateVesselDto dto)
         {
             try
             {
-                var vessel = await _service.UpdateAsync(id, dto);
+                var vessel = await _service.UpdateVesselAsync(id, dto);
                 if (vessel == null)
                     return NotFound();
 
@@ -96,21 +98,23 @@ namespace PortManagement.Controllers
             }
         }
 
-        [HttpDelete("{id}")]
-        public async Task<ActionResult<VesselDto>> Delete(Guid id)
-        {
-            try
-            {
-                var vessel = await _service.DeleteAsync(id);
-                if (vessel == null)
-                    return NotFound();
-                
-                return Ok(vessel);
-            }
-            catch (Exception ex)
-            {
-                return BadRequest(new { Message = ex.Message });
-            }
-        }
+        // [HttpDelete("{id}")]
+        // public async Task<ActionResult<VesselDto>> Delete(Guid id)
+        // {
+        //     try
+        //     {
+        //         var vessel = await _service.DeleteAsync(id);
+        //         if (vessel == null)
+        //             return NotFound();
+
+        //         return Ok(vessel);
+        //     }
+        //     catch (Exception ex)
+        //     {
+        //         return BadRequest(new { Message = ex.Message });
+        //     }
+        // }
     }
+
+    
 }
