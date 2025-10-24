@@ -82,5 +82,15 @@ namespace DDDSample1.Infrastructure.Docks
                 .Include(d => d.AllowedVesselTypes)
             .ToListAsync();
         }
+
+        public async Task AddDockAsync(Dock dock)
+        {
+            await _context.Docks.AddDockAsync(dock);
+        }
+
+        public async Task DeleteDockAsync(Dock dock)
+        {
+            _context.Docks.Remove(dock);
+        }
     }
 }

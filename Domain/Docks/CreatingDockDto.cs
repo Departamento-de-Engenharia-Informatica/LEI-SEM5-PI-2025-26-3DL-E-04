@@ -1,14 +1,21 @@
+using System;
+using System.Collections.Generic;
+
 namespace DDDSample1.Domain.Docks
 {
-    public class CreateDockDto
+    public class CreatingDockDto
     {
+        public Guid Id { get; set; }
         public string DockName { get; set; }
         public string DockLocation { get; set; }
         public double Depth { get; set; }
         public double Length { get; set; }
         public double MaxDraft { get; set; }
 
-        public CreateDockDto(string dockName, string dockLocation, double depth, double length, double maxDraft)
+        public List<Guid> AllowedVesselTypes { get; set; } = new List<Guid>();
+
+        public CreatingDockDto() { }
+        public CreatingDockDto(string dockName, string dockLocation, double depth, double length, double maxDraft)
         {
             DockName = dockName;
             DockLocation = dockLocation;

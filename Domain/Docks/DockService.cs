@@ -41,7 +41,7 @@ namespace DDDSample1.Domain.Docks
         }
 
         // Add a new dock
-        public async Task<DockDto> AddDockAsync(CreateDockDto dto)
+        public async Task<DockDto> AddDockAsync(CreatingDockDto dto)
         {
             var dock = new Dock(
                 new DockName(dto.DockName),
@@ -63,7 +63,7 @@ namespace DDDSample1.Domain.Docks
         }
 
         // Update an existing dock
-        public async Task<DockDto> UpdateDockAsync(UpdateDockDto dto, Guid id)
+        public async Task<DockDto> UpdateDockAsync(UpdatingDockDto dto, Guid id)
         {
             var dock = await _dockRepository.GetByIdAsync(new DockId(id));
             if (dock == null)
@@ -136,7 +136,7 @@ namespace DDDSample1.Domain.Docks
                     TypeId = vt.Id.AsGuid(),
                     TypeName = vt.TypeName.Value // Assuming VesselTypeName is also a value object
                 }).ToList()
-            };
+            };            
         }
 
         public async Task<List<DockDto>> GetByNameAsync(string name)

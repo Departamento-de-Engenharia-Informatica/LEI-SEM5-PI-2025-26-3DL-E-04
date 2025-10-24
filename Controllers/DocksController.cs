@@ -53,7 +53,7 @@ namespace DDDSample1.Controllers
 
         // POST: api/Docks
         [HttpPost]
-        public async Task<ActionResult<DockDto>> CreateDockAsync(CreateDockDto dto)
+        public async Task<ActionResult<DockDto>> CreateDockAsync(CreatingDockDto dto)
         {
             var dock = await _service.AddDockAsync(dto);
 
@@ -63,7 +63,7 @@ namespace DDDSample1.Controllers
         
         // PUT: api/Docks/5
         [HttpPut("{id}")]
-        public async Task<ActionResult<DockDto>> UpdateDockAsync(UpdateDockDto dto, Guid id)
+        public async Task<ActionResult<DockDto>> UpdateDockAsync(UpdatingDockDto dto, Guid id)
         {
             if (id != dto.Id)
             {

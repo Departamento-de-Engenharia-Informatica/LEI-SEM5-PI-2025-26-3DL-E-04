@@ -13,5 +13,6 @@ namespace DDDSample1.Domain.Docks
         Task<List<Dock>> SearchAsync(string? name, string? location, Guid? vesselTypeId);
         Task<List<Dock>> GetAllDocksAsync();
         Task<Dock> GetDockByIdAsync(DockId id);
+        Task<Dock> AddDockAsync(Dock dock);
     }
 }
