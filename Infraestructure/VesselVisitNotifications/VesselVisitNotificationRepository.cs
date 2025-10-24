@@ -18,6 +18,20 @@ namespace DDDSample1.Infrastructure.VesselVisitNotifications
             this._context = context;
         }
 
+        public async Task<List<VesselVisitNotification>> GetAllNotificationsAsync()
+        {
+            return await _context.VesselVisitNotifications
+            .Include(d => d.SubmittedBy)
+            .ToListAsync();
+        }
+
+        public async Task<VesselVisitNotification> GetNotificationByIdAsync(VesselVisitNotificationId id)
+        {
+            return await _context.VesselVisitNotifications
+            .Include(d => d.SubmittedBy)
+            .FirstOrDefaultAsync(d => d.Id == id);
+        }
+
         public async Task<List<VesselVisitNotification>> GetByVesselIdAsync(Guid vesselId)
         {
             return await _context.VesselVisitNotifications
