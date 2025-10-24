@@ -1,0 +1,8 @@
+/mnt/c/Users/OEM/OneDrive/Dokumenty/uniStuff/infa/arqsi/lab5/LEI-SEM5-PI-2025-26-3DL-E-04/obj/Debug/net8.0/DDDNetCore.csproj.AssemblyReference.cache
+/mnt/c/Users/OEM/OneDrive/Dokumenty/uniStuff/infa/arqsi/lab5/LEI-SEM5-PI-2025-26-3DL-E-04/obj/Debug/net8.0/DDDNetCore.GeneratedMSBuildEditorConfig.editorconfig
+/mnt/c/Users/OEM/OneDrive/Dokumenty/uniStuff/infa/arqsi/lab5/LEI-SEM5-PI-2025-26-3DL-E-04/obj/Debug/net8.0/DDDNetCore.AssemblyInfoInputs.cache
+/mnt/c/Users/OEM/OneDrive/Dokumenty/uniStuff/infa/arqsi/lab5/LEI-SEM5-PI-2025-26-3DL-E-04/obj/Debug/net8.0/DDDNetCore.AssemblyInfo.cs
+/mnt/c/Users/OEM/OneDrive/Dokumenty/uniStuff/infa/arqsi/lab5/LEI-SEM5-PI-2025-26-3DL-E-04/obj/Debug/net8.0/DDDNetCore.csproj.CoreCompileInputs.cache
+/mnt/c/Users/OEM/OneDrive/Dokumenty/uniStuff/infa/arqsi/lab5/LEI-SEM5-PI-2025-26-3DL-E-04/obj/Debug/net8.0/DDDNetCore.MvcApplicationPartsAssemblyInfo.cs
+/mnt/c/Users/OEM/OneDrive/Dokumenty/uniStuff/infa/arqsi/lab5/LEI-SEM5-PI-2025-26-3DL-E-04/obj/Debug/net8.0/DDDNetCore.MvcApplicationPartsAssemblyInfo.cache
+/mnt/c/Users/OEM/OneDrive/Dokumenty/uniStuff/infa/arqsi/lab5/LEI-SEM5-PI-2025-26-3DL-E-04/obj/Debug/net8.0/DDDNetCore.sourcelink.json

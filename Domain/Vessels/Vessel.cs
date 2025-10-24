@@ -28,7 +28,7 @@ namespace DDDSample1.Domain.Vessels
             Owner = owner;
         }
     
-        public void UpdateVessel(VesselName? vesselName, ShippingAgentOrganization? owner)
+        public void UpdatingVessel(VesselName? vesselName, ShippingAgentOrganization? owner)
         {
             if (vesselName != null)
                 VesselName = vesselName;

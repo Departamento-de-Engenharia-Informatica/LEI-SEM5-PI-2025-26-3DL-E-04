@@ -17,5 +17,9 @@ namespace DDDSample1.Domain.Vessels
         Task<List<Vessel>> GetAllVesselsAsync();
 
         Task<Vessel> GetVesselByIdAsync(VesselId id);
+
+        Task AddVesselAsync(Vessel vessel);
+        Task UpdateVesselAsync(Vessel vessel);
+
     }
 }

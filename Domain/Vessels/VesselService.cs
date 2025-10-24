@@ -35,7 +35,7 @@ namespace DDDSample1.Domain.Vessels
             {
                 Id = vessel.Id.AsGuid(),
                 IMO = vessel.IMO.Value,
-                vesselName = vessel.VesselName.Value,
+                VesselName = vessel.VesselName.Value,
                 OwnerId = vessel.Owner.Id.AsGuid().
                 VesselTypeId = vessel.VesselType.Id.AsGuid()
             };
@@ -58,17 +58,17 @@ namespace DDDSample1.Domain.Vessels
 
         public async Task<VesselDto> GetByIMOAsync(string imo)
         {
-            var vessel = await _vesselRepository.GetByIMOAsync(imo);
+            var vessel = await _vesselRepository.GetVesselByIMOAsync(imo);
             if (vessel == null)
                 return null;
             
             return ToDto(vessel);
         }
 
-        public async Task<VesselDto> AddVesselAsync(CreateVesselDto dto)
+        public async Task<VesselDto> AddVesselAsync(CreatingVesselDto dto)
         {
 
-            var vesselType = await _vesselTypeRepository.GetByIdAsync(new VesselTypeId(dto.VesselTypeId));
+            var vesselType = await _vesselTypeRepository.GetVesselTypeByIdAsync(new VesselTypeId(dto.VesselTypeId));
             if (vesselType == null)
                 throw new BusinessRuleValidationException("Vessel type not found.");
 
@@ -89,9 +89,9 @@ namespace DDDSample1.Domain.Vessels
             return ToDto(vessel);
         }
 
-        public async Task<VesselDto> UpdateVesselAsync(Guid id, UpdateVesselDto dto)
+        public async Task<VesselDto> UpdateVesselAsync(Guid id, UpdatingVesselDto dto)
         {
-            var vessel = await _vesselRepository.GetByIdAsync(new VesselId(id));
+            var vessel = await _vesselRepository.GetVesselByIdAsync(new VesselId(id));
             if (vessel == null)
                 return null;
 
@@ -103,7 +103,7 @@ namespace DDDSample1.Domain.Vessels
                     throw new BusinessRuleValidationException("Shipping agent organization not found.");
             }
 
-            vessel.UpdateVessel(
+            vessel.UpdatingVessel(
                 !string.IsNullOrEmpty(dto.VesselName) ? new VesselName(dto.VesselName) : null,
                 newOwner
                 );
