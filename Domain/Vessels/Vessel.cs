@@ -1,7 +1,7 @@
 using System;
 using DDDSample1.Domain.Shared;
 using DDDSample1.Domain.VesselTypes;
-using DDDSample1.Domain.ShippingAgentOrganization;
+using DDDSample1.Domain.ShippingAgents;
 
 namespace DDDSample1.Domain.Vessels
 {

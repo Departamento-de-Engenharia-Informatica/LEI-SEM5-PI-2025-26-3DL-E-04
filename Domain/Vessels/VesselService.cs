@@ -3,10 +3,8 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using DDDSample1.Domain.Shared;
-using DDDSample1.Domain.Vessels;
 using DDDSample1.Domain.VesselTypes;
-using DDDSample1.Domain.ShippingAgentOrganization;
-using DDDSample1.Infrastructure.Vessels;
+using DDDSample1.Domain.ShippingAgents;
 
 namespace DDDSample1.Domain.Vessels
 {
