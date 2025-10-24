@@ -3,8 +3,8 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using DDDSample1.Domain.Shared;
-using PortManagement.Domain.Vessels;
-using PortManagement.Domain.ShippingAgentOrganization;
+using DDDSample1.Domain.Vessels;
+using DDDSample1.Domain.ShippingAgentOrganization;
 
 namespace DDDSample1.Domain.VesselVisitNotifications
 {
@@ -63,7 +63,7 @@ namespace DDDSample1.Domain.VesselVisitNotifications
         }
 
         // Add a new VesselVisitNotification
-        public async Task<VesselVisitNotificationDto> AddVesselVisitNotificationAsync(CreateVesselVisitNotificationDto dto)
+        public async Task<VesselVisitNotificationDto> AddVesselVisitNotificationAsync(CreatingVesselVisitNotificationDto dto)
         {
             // Load existing Vessel from repository
             var vessel = await _vesselRepository.GetByIdAsync(new VesselId(dto.VesselId));
@@ -78,11 +78,19 @@ namespace DDDSample1.Domain.VesselVisitNotifications
             var cargoManifests = dto.CargoManifests?
                 .Select(c =>
                 {
-                    if (!System.Text.RegularExpressions.Regex.IsMatch(c.ContainerId, "^[A-Z]{4}\\d{7}$"))
-                        throw new BusinessRuleValidationException($"Invalid container ID: {c.ContainerId}");
-                    return new CargoManifest(c.ContainerId, c.OperationType);
+                    var containers = c.ContainerIdentifiers.Select(id =>
+                    {
+                        if (!System.Text.RegularExpressions.Regex.IsMatch(id, "^[A-Z]{4}\\d{7}$"))
+                            throw new BusinessRuleValidationException($"Invalid container ID: {id}");
+                        return new ContainerIdentifier(id);
+                    }).ToList();
+
+                    return new CargoManifest(c.ManifestType, containers);
                 })
                 .ToList() ?? new List<CargoManifest>();
+
+
+
 
             var crewMembers = dto.CrewMembers?
                 .Select(c => new CrewMember(c.Name, c.CitizenId, c.Nationality))
@@ -109,25 +117,8 @@ namespace DDDSample1.Domain.VesselVisitNotifications
             if (vnn == null)
                 return null;
 
-            Vessel vessel = null;
-            if (dto.VesselId.HasValue)
-            {
-                vessel = await _vesselRepository.GetByIdAsync(new VesselId(dto.VesselId.Value));
-                if (vessel == null)
-                    throw new BusinessRuleValidationException("Invalid Vessel ID.");
-            }
-
-            ShippingAgentRepresentative agent = null;
-            if (dto.SubmittedById.HasValue)
-            {
-                agent = await _shippingAgentORepository.GetByIdAsync(new ShippingAgentRepresentativeId(dto.SubmittedById.Value));
-                if (agent == null)
-                    throw new BusinessRuleValidationException("Invalid Shipping Agent Representative ID.");
-            }
 
             vnn.UpdateVesselVisitNotification(
-                vessel,
-                agent,
                 dto.ETA,
                 dto.ETD
             );
@@ -138,7 +129,7 @@ namespace DDDSample1.Domain.VesselVisitNotifications
                 vnn.CargoManifests.Clear();
                 foreach (var cm in dto.CargoManifests)
                 {
-                    var containers = cm.ContainerIds.Select(id => new ContainerIdentifier(id)).ToList();
+                    var containers = cm.ContainerIdentifiers.Select(id => new ContainerIdentifier(id)).ToList();
                     vnn.CargoManifests.Add(new CargoManifest(cm.ManifestType, containers));
                 }
             }
@@ -201,29 +192,26 @@ namespace DDDSample1.Domain.VesselVisitNotifications
 
         private VesselVisitNotificationDto ToDto(VesselVisitNotification VesselVisitNotification)
         {
-            return new VesselVisitNotificationDto
-            {
-                Id = VesselVisitNotification.Id.AsGuid(),
-                VesselId = VesselVisitNotification.Vessel.Id.AsGuid(),
-                VesselName = VesselVisitNotification.Vessel.VesselName,
-                VesselIMO = VesselVisitNotification.Vessel.IMO,
-                SubmittedById = VesselVisitNotification.SubmittedBy.Id.AsGuid(),
-                SubmittedByName = VesselVisitNotification.SubmittedBy.Name.Value,
-                Status = VesselVisitNotification.Status.Value,
-                ETA = VesselVisitNotification.ETA,
-                ETD = VesselVisitNotification.ETD,
-                CrewMembers = VesselVisitNotification.CrewMembers.Select(cm => new CrewMemberDto
-                {
-                    Name = cm.Name.Value,
-                    CitizenId = cm.CitizenId.Value,
-                    Nationality = cm.Nationality.Value
-                }).ToList(),
-                CargoManifests = VesselVisitNotification.CargoManifests.Select(cm => new CargoManifestDto
-                {
-                    ManifestType = cm.ManifestType,
-                    ContainerIds = cm.Containers.Select(c => c.Value).ToList()
-                }).ToList()
-            };
+            return new VesselVisitNotificationDto(
+                VesselVisitNotification.Id.AsGuid(),
+                VesselVisitNotification.Vessel.Id.AsGuid(),
+                VesselVisitNotification.Vessel.VesselName,
+                VesselVisitNotification.Vessel.IMO,
+                VesselVisitNotification.SubmittedBy.Id.AsGuid(),
+                VesselVisitNotification.SubmittedBy.Name.Value,
+                VesselVisitNotification.Status.Value,
+                VesselVisitNotification.ETA,
+                VesselVisitNotification.ETD,
+                VesselVisitNotification.CargoManifests
+                    .Select(cm => new CargoManifestDto(
+                    cm.ManifestType,
+                    cm.Containers.Select(c => c.Value).ToList()  // Convert ContainerIdentifier -> string
+                    ))
+                    .ToList(),
+                VesselVisitNotification.CrewMembers
+                    .Select(cm => new CrewMemberDto(cm.Name, cm.CitizenId, cm.Nationality))
+                    .ToList()
+            );
         }
 
     }
