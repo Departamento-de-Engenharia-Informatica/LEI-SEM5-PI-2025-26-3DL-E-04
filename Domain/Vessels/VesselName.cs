@@ -1,6 +1,6 @@
 using DDDSample1.Domain.Shared;
 
-namespace PortManagement.Domain.Vessels
+namespace DDDSample1.Domain.Vessels
 {
     public class VesselName : IValueObject
     {

@@ -1,15 +1,15 @@
 using System;
 
-namespace PortManagement.Domain.Vessels
+namespace DDDSample1.Domain.Vessels
 {
-    public class CreateVesselDto
+    public class CreatingVesselDto
     {
         public string IMO { get; set; }
         public string VesselName { get; set; }
         public Guid VesselTypeId { get; set; }
         public Guid OwnerId { get; set; }
 
-        public CreateVesselDto(string imo, string vesselName, Guid vesselTypeId, Guid ownerId)
+        public CreatingVesselDto(string imo, string vesselName, Guid vesselTypeId, Guid ownerId)
         {
             IMO = imo;
             VesselName = vesselName;

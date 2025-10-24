@@ -1,30 +1,30 @@
 {
   "format": 1,
   "restore": {
-    "/Users/paulomaio/Work/Ensino/2019-20/ARQSI/Projects/DDDSample1/DDDSample1.csproj": {}
+    "/home/viatrix/arqsi/lab5/LEI-SEM5-PI-2025-26-3DL-E-04/DDDNetCore.csproj": {}
   },
   "projects": {
-    "/Users/paulomaio/Work/Ensino/2019-20/ARQSI/Projects/DDDSample1/DDDSample1.csproj": {
+    "/home/viatrix/arqsi/lab5/LEI-SEM5-PI-2025-26-3DL-E-04/DDDNetCore.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/Users/paulomaio/Work/Ensino/2019-20/ARQSI/Projects/DDDSample1/DDDSample1.csproj",
-        "projectName": "DDDSample1",
-        "projectPath": "/Users/paulomaio/Work/Ensino/2019-20/ARQSI/Projects/DDDSample1/DDDSample1.csproj",
-        "packagesPath": "/Users/paulomaio/.nuget/packages/",
-        "outputPath": "/Users/paulomaio/Work/Ensino/2019-20/ARQSI/Projects/DDDSample1/obj/",
+        "projectUniqueName": "/home/viatrix/arqsi/lab5/LEI-SEM5-PI-2025-26-3DL-E-04/DDDNetCore.csproj",
+        "projectName": "DDDNetCore",
+        "projectPath": "/home/viatrix/arqsi/lab5/LEI-SEM5-PI-2025-26-3DL-E-04/DDDNetCore.csproj",
+        "packagesPath": "/home/viatrix/.nuget/packages/",
+        "outputPath": "/home/viatrix/arqsi/lab5/LEI-SEM5-PI-2025-26-3DL-E-04/obj/",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "/Users/paulomaio/.nuget/NuGet/NuGet.Config"
+          "/home/viatrix/.nuget/NuGet/NuGet.Config"
         ],
         "originalTargetFrameworks": [
-          "netcoreapp5.0"
+          "net8.0"
         ],
         "sources": {
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
-          "net5.0": {
-            "targetAlias": "netcoreapp5.0",
+          "net8.0": {
+            "targetAlias": "net8.0",
             "projectReferences": {}
           }
         },
@@ -35,33 +35,36 @@
         }
       },
       "frameworks": {
-        "net5.0": {
-          "targetAlias": "netcoreapp5.0",
+        "net8.0": {
+          "targetAlias": "net8.0",
           "dependencies": {
             "Microsoft.AspNetCore.Mvc.NewtonsoftJson": {
               "target": "Package",
-              "version": "[5.0.0, )"
-            },
-            "Microsoft.AspNetCore.Razor.Design": {
-              "suppressParent": "All",
-              "target": "Package",
-              "version": "[2.2.0, )"
+              "version": "[8.0.10, )"
             },
             "Microsoft.EntityFrameworkCore": {
               "target": "Package",
-              "version": "[5.0.0, )"
+              "version": "[9.0.10, )"
             },
             "Microsoft.EntityFrameworkCore.InMemory": {
               "target": "Package",
-              "version": "[5.0.0, )"
+              "version": "[8.0.10, )"
             },
-            "Microsoft.EntityFrameworkCore.Relational.Design": {
+            "Microsoft.EntityFrameworkCore.SqlServer": {
               "target": "Package",
-              "version": "[1.1.6, )"
+              "version": "[8.0.10, )"
             },
             "Newtonsoft.Json": {
               "target": "Package",
-              "version": "[12.0.3, )"
+              "version": "[13.0.3, )"
+            },
+            "Swashbuckle.AspNetCore": {
+              "target": "Package",
+              "version": "[6.9.0, )"
+            },
+            "Swashbuckle.AspNetCore.Annotations": {
+              "target": "Package",
+              "version": "[6.9.0, )"
             }
           },
           "imports": [
@@ -70,7 +73,8 @@
             "net47",
             "net471",
             "net472",
-            "net48"
+            "net48",
+            "net481"
           ],
           "assetTargetFallback": true,
           "warn": true,
@@ -82,7 +86,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/5.0.100/RuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "/usr/lib/dotnet/sdk/8.0.120/PortableRuntimeIdentifierGraph.json"
         }
       }
     }

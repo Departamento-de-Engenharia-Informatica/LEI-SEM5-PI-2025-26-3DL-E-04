@@ -1,17 +1,25 @@
+using System;
+using System.Collections.Generic;
+using System.Threading.Tasks;
 using DDDSample1.Domain.Shared;
-
-namespace PortManagement.Domain.Vessels
+namespace DDDSample1.Domain.Vessels
 {
     public interface IVesselRepository : IRepository<Vessel, VesselId>
     {
-        Task<Vessel> GetByIMOAsync(string imo);
-        Task<List<Vessel>> GetByTypeAsync(Guid vesselTypeId);
+        Task<Vessel> GetVesselByIMOAsync(string imo);
+        Task<List<Vessel>> GetVesselByTypeAsync(Guid vesselTypeId);
 
-        // Add these methods for name and operator searches:
-        Task<List<Vessel>> GetByNameAsync(string name);
-        Task<List<Vessel>> GetByOperatorAsync(string operatorName);
+        // methods for name and operator searches:
+        Task<List<Vessel>> GetVesselByNameAsync(string name);
+        Task<List<Vessel>> GetVesselByOwnerAsync(Guid ownerId);
+        Task<List<Vessel>> SearchAsync(string? imo, string? name, Guid? ownerId);
 
-        // Or, for flexibility, a single search method with optional parameters:
-        Task<List<Vessel>> SearchAsync(string? imo, string? name, string? operatorName);
+        Task<List<Vessel>> GetAllVesselsAsync();
+
+        Task<Vessel> GetVesselByIdAsync(VesselId id);
+
+        Task AddVesselAsync(Vessel vessel);
+        Task UpdateVesselAsync(Vessel vessel);
+
     }
 }

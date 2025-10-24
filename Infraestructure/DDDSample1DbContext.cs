@@ -6,6 +6,8 @@ using DDDSample1.Infrastructure.Categories;
 using DDDSample1.Infrastructure.Products;
 using DDDSample1.Infrastructure.Docks;
 using DDDSample1.Domain.Docks;
+using DDDSample1.Infrastructure.Vessels;
+using DDDSample1.Domain.Vessels;
 
 namespace DDDSample1.Infrastructure
 {
@@ -22,6 +24,7 @@ namespace DDDSample1.Infrastructure
         public DbSet<VesselType> VesselTypes { get; set; }
 
         public DbSet<Dock> Docks { get; set; }
+        public DbSet<Vessel> Vessels { get; set; }
 
         public DDDSample1DbContext(DbContextOptions options) : base(options)
         {

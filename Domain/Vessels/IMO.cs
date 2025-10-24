@@ -1,7 +1,7 @@
 using DDDSample1.Domain.Shared;
 using System.Text.RegularExpressions;
 
-namespace PortManagement.Domain.Vessels
+namespace DDDSample1.Domain.Vessels
 {
     public class IMO : IValueObject
     {

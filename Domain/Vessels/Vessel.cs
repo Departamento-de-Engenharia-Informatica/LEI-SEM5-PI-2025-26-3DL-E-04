@@ -1,9 +1,9 @@
 using System;
 using DDDSample1.Domain.Shared;
-using PortManagement.Domain.VesselTypes;
-using PortManagement.Domain.ShippingAgentOrganization;
+using DDDSample1.Domain.VesselTypes;
+using DDDSample1.Domain.ShippingAgentOrganization;
 
-namespace PortManagement.Domain.Vessels
+namespace DDDSample1.Domain.Vessels
 {
     public class Vessel : Entity<VesselId>, IAggregateRoot
     {
@@ -28,7 +28,7 @@ namespace PortManagement.Domain.Vessels
             Owner = owner;
         }
     
-        public void UpdateVessel(VesselName? vesselName, ShippingAgentOrganization? owner)
+        public void UpdatingVessel(VesselName? vesselName, ShippingAgentOrganization? owner)
         {
             if (vesselName != null)
                 VesselName = vesselName;
