@@ -5,9 +5,13 @@ using DDDSample1.Domain.Families;
 using DDDSample1.Infrastructure.Categories;
 using DDDSample1.Infrastructure.Products;
 using DDDSample1.Infrastructure.Docks;
-using DDDSample1.Domain.Docks;
 using DDDSample1.Infrastructure.Vessels;
+using DDDSample1.Infrastructure.ShippingAgents;
+using DDDSample1.Infrastructure.VesselTypes;
+using DDDSample1.Domain.Docks;
 using DDDSample1.Domain.Vessels;
+using DDDSample1.Domain.ShippingAgents;
+using DDDSample1.Domain.VesselTypes;
 
 namespace DDDSample1.Infrastructure
 {
@@ -39,26 +43,8 @@ namespace DDDSample1.Infrastructure
             modelBuilder.ApplyConfiguration(new ShippingAgentOEntityTypeConfiguration());
             modelBuilder.ApplyConfiguration(new VesselTypeEntityTypeConfiguration());
             modelBuilder.ApplyConfiguration(new DockEntityTypeConfiguration());
-            modelBuilder.ApplyConfiguration(new VesselEntityTypeConfiguration());
-
-            // Configure many-to-many between Dock and VesselType
-            modelBuilder.Entity<Dock>()
-                .HasMany(d => d.AllowedVesselTypes)
-                .WithMany();
-
-            // Configure one-to-many: VesselType → Vessel
-            modelBuilder.Entity<VesselType>()
-                .HasOne(v => v.VesselType)
-                .WithMany(vt => vt.Vessels) // A VesselType can be assigned to many Vessels
-                .HasForeignKey("VesselTypeId")
-                .OnDelete(DeleteBehavior.Restrict);
-
-            // Configure one-to-many: ShippingAgentOrganization → Vessel
-            modelBuilder.Entity<Vessel>()
-                .HasOne(v => v.Owner)
-                .WithMany(o => o.Vessels) // An owner can be assigned to many vessels
-                .HasForeignKey("OwnerId")
-                .OnDelete(DeleteBehavior.Restrict);
+            modelBuilder.ApplyConfiguration(new VesselEntityTypeConfiguration());;
         }
+        
     }
 }

@@ -11,6 +11,20 @@ namespace DDDSample1.Infrastructure.Vessels
         {
             builder.ToTable("Vessels", SchemaNames.DDDSample1);
             builder.HasKey(b => b.Id);
+
+            // Configure shadow foreign key for Owner
+            builder.HasOne(v => v.Owner)
+                   .WithMany() // if you don't want a collection in Owner
+                   .HasForeignKey("OwnerId")
+                   .IsRequired()
+                   .OnDelete(DeleteBehavior.Restrict);
+
+            // Configure shadow foreign key for VesselType
+            builder.HasOne(v => v.VesselType)
+                   .WithMany() // if VesselType has no navigation collection
+                   .HasForeignKey("VesselTypeId")
+                   .IsRequired()
+                   .OnDelete(DeleteBehavior.Restrict);
             
         }
     }

@@ -34,7 +34,7 @@ namespace DDDSample1.Domain.Vessels
                 Id = vessel.Id.AsGuid(),
                 IMO = vessel.IMO.Value,
                 VesselName = vessel.VesselName.Value,
-                OwnerId = vessel.Owner.Id.AsGuid().
+                OwnerId = vessel.Owner.Id.Value,
                 VesselTypeId = vessel.VesselType.Id.AsGuid()
             };
         }
@@ -70,7 +70,7 @@ namespace DDDSample1.Domain.Vessels
             if (vesselType == null)
                 throw new BusinessRuleValidationException("Vessel type not found.");
 
-            var owner = await _shippingAgentORepository.GetByIdAsync(new ShippingAgentOrganizationId(dto.OwnerId));
+            var owner = await _shippingAgentORepository.GetByIdAsync(new ShippingAgentOrganizationId(dto.OwnerId.ToString()));
             if (owner == null)
                 throw new BusinessRuleValidationException("Shipping agent organization not found.");
         

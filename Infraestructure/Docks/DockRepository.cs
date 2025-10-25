@@ -33,7 +33,6 @@ namespace DDDSample1.Infrastructure.Docks
         }
 
 
-
         public async Task<List<Dock>> GetByNameAsync(string name)
         {
             if (string.IsNullOrWhiteSpace(name))
@@ -83,14 +82,17 @@ namespace DDDSample1.Infrastructure.Docks
             .ToListAsync();
         }
 
-        public async Task AddDockAsync(Dock dock)
+        public async Task<Dock> AddDockAsync(Dock dock)
         {
-            await _context.Docks.AddDockAsync(dock);
+            await _context.Docks.AddAsync(dock); // No return value
+            await _context.SaveChangesAsync(); // Save the changes to the database
+            return dock;
         }
 
-        public async Task DeleteDockAsync(Dock dock)
+        public async Task<Dock> DeleteDockAsync(Dock dock)
         {
             _context.Docks.Remove(dock);
+            return dock;
         }
     }
 }

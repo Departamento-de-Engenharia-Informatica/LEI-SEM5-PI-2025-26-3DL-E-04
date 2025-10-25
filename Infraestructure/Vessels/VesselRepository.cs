@@ -4,7 +4,6 @@ using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.EntityFrameworkCore;
 using DDDSample1.Domain.Vessels;
-using DDDSample1.Domain.Shared;
 using DDDSample1.Infrastructure.Shared;
 //using DDDSample1.Domain.VesselTypes;
 
@@ -70,11 +69,12 @@ namespace DDDSample1.Infrastructure.Vessels
         public async Task<List<Vessel>> GetVesselByOwnerAsync(Guid ownerId)
         {
             return await _context.Vessels
-                .Where(v => v.Owner.Id.AsGuid() == ownerId)
+                .Where(v => EF.Property<Guid>(v, "OwnerId") == ownerId)
                 .Include(v => v.VesselType)
                 .Include(v => v.Owner)
                 .ToListAsync();
         }
+
         public async Task<List<Vessel>> SearchAsync(string? imo, string? name, Guid? ownerId)
         {
             var query = _context.Vessels.AsQueryable();
@@ -86,7 +86,10 @@ namespace DDDSample1.Infrastructure.Vessels
                 query = query.Where(v => EF.Functions.Like(v.VesselName.Value, $"%{name.Trim()}%"));
 
             if (ownerId.HasValue)
-                query = query.Where(v => v.Owner.Id.AsGuid() == ownerId.Value);
+            {
+                query = query.Where(v => EF.Property<Guid>(v, "OwnerId") == ownerId.Value);
+            }
+
 
             return await query
                 .Include(v => v.VesselType)

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Linq;
 using System.Threading.Tasks;
 using DDDSample1.Domain.Shared;
@@ -91,26 +92,12 @@ namespace DDDSample1.Domain.Docks
             return ToDto(dock);
         }
 
-        // Delete a dock
-        // public async Task<DockDto> DeleteAsync(DockId id)
-        // {
-        //     var dock = await _dockRepository.GetByIdAsync(id);
-        //     if (dock == null)
-        //         return null;
-
-        //     _dockRepository.Remove(dock);
-        //     await _unitOfWork.CommitAsync();
-
-        //     return ToDto(dock);
-        // }
-
-        // Helper method: validate vessel type IDs and get entities
         private async Task<List<VesselType>> ValidateAndGetVesselTypesAsync(List<Guid> vesselTypeIds)
         {
             if (vesselTypeIds == null || !vesselTypeIds.Any())
                 return new List<VesselType>();
 
-            var vesselTypes = await _vesselTypeRepository.GetByIdsAsync(vesselTypeIds);
+            var vesselTypes = await _vesselTypeRepository.GetByIdsAsync(vesselTypeIds.Select(id => new VesselTypeId(id)).ToList());
             var foundIds = vesselTypes.Select(vt => vt.Id.AsGuid()).ToHashSet();
 
             var missing = vesselTypeIds.Where(id => !foundIds.Contains(id)).ToList();
@@ -131,11 +118,16 @@ namespace DDDSample1.Domain.Docks
                 Depth = dock.Depth.Value,
                 Length = dock.Length.Value,
                 MaxDraft = dock.MaxDraft.Value,
-                AllowedVesselTypes = dock.AllowedVesselTypes.Select(vt => new VesselTypeDto
-                {
-                    TypeId = vt.Id.AsGuid(),
-                    TypeName = vt.TypeName.Value // Assuming VesselTypeName is also a value object
-                }).ToList()
+               AllowedVesselTypes = dock.AllowedVesselTypes.Select(vt => new VesselTypeDto(
+        vt.Id.AsGuid(),              // Pass the Id as a Guid
+        vt.Name.Value,               // Pass Name (assuming Name is a value object with a Value property)
+        vt.Description.Value,        // Pass Description (assuming Description is a value object with a Value property)
+        vt.Capacity.Value,           // Pass Capacity (assuming Capacity is a value object with a Value property)
+        vt.Constraints               // Pass Constraints (assuming Constraints is already of type OperationalConstraints)
+    )
+).ToList()
+
+
             };            
         }
 
