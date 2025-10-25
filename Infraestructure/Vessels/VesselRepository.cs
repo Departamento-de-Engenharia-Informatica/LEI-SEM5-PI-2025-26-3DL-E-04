@@ -97,12 +97,14 @@ namespace DDDSample1.Infrastructure.Vessels
                 .ToListAsync();
         }
 
-        public async Task AddVesselAsync(Vessel vessel)
+        public async Task<Vessel> AddVesselAsync(Vessel vessel)
         {
             await _context.Vessels.AddAsync(vessel);
             await _context.SaveChangesAsync();
+
+            return vessel;
         }
-        public async Task UpdateVesselAsync(Vessel vessel)
+        public async Task<Vessel> UpdateVesselAsync(Vessel vessel)
         {
             // Attach the vessel if it is not being tracked
             var trackedEntity = _context.Vessels.Local.FirstOrDefault(v => v.Id == vessel.Id);
@@ -113,6 +115,8 @@ namespace DDDSample1.Infrastructure.Vessels
 
             _context.Entry(vessel).State = EntityState.Modified;
             await _context.SaveChangesAsync();
+
+            return vessel;
         }
     }
 }

@@ -81,14 +81,26 @@ namespace DDDSample1.Infrastructure.Docks
                 .Include(d => d.AllowedVesselTypes)
             .ToListAsync();
         }
-
         public async Task<Dock> AddDockAsync(Dock dock)
         {
             await _context.Docks.AddAsync(dock); // No return value
             await _context.SaveChangesAsync(); // Save the changes to the database
+            
             return dock;
         }
+        public async Task<Dock> UpdateVesselAsync(Dock dock)
+        {
+            var trackedEntity = _context.Docks.Local.FirstOrDefault(d => d.Id == dock.Id);
+            if (trackedEntity == null)
+            {
+                _context.Docks.Attach(dock);
+            }
 
+            _context.Entry(dock).State = EntityState.Modified;
+            await _context.SaveChangesAsync();
+
+            return dock;
+        }
         public async Task<Dock> DeleteDockAsync(Dock dock)
         {
             _context.Docks.Remove(dock);

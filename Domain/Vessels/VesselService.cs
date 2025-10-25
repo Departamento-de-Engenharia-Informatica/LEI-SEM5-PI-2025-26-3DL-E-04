@@ -94,9 +94,9 @@ namespace DDDSample1.Domain.Vessels
                 return null;
 
             ShippingAgentOrganization newOwner = null;
-            if (dto.OwnerId.HasValue)
+            if (!string.IsNullOrEmpty(dto.OwnerId))
             {
-                newOwner = await _shippingAgentORepository.GetByIdAsync(new ShippingAgentOrganizationId(dto.OwnerId.Value));
+                newOwner = await _shippingAgentORepository.GetByIdAsync(new ShippingAgentOrganizationId(dto.OwnerId));
                 if (newOwner == null)
                     throw new BusinessRuleValidationException("Shipping agent organization not found.");
             }
@@ -112,7 +112,7 @@ namespace DDDSample1.Domain.Vessels
             return ToDto(vessel);
         }
 
-        public async Task<List<VesselDto>> SearchAsync(string? imo, string? name, Guid ownerId)
+        public async Task<List<VesselDto>> SearchAsync(string? imo, string? name, Guid? ownerId)
         {
             var vessels = await _vesselRepository.SearchAsync(imo, name, ownerId);
             return vessels.Select(ToDto).ToList();

@@ -52,7 +52,7 @@ namespace DDDSample1.Domain.VesselTypes
                 dto.Constraints
             );
 
-            await _vesselTypeRepository.AddAsync(vesselType);
+            await _vesselTypeRepository.AddVesselTypeAsync(vesselType);
             await _unitOfWork.CommitAsync();
 
             return ToDto(vesselType);

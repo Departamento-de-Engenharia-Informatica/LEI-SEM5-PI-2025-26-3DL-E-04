@@ -16,11 +16,9 @@ namespace DDDSample1.Domain.Vessels
         Task<List<Vessel>> SearchAsync(string? imo, string? name, Guid? ownerId);
 
         Task<List<Vessel>> GetAllVesselsAsync();
-
         Task<Vessel> GetVesselByIdAsync(VesselId id);
-
-        Task AddVesselAsync(Vessel vessel);
-        Task UpdateVesselAsync(Vessel vessel);
+        Task<Vessel> AddVesselAsync(Vessel vessel);
+        Task<Vessel> UpdateVesselAsync(Vessel vessel);
 
     }
 }
