@@ -10,30 +10,22 @@ namespace DDDSample.Domain.VesselVisitNotifications
         public CargoManifest CargoManifest { get; private set; }
         // ... (Otras propiedades: IMO, ETA, ETD, etc.)
 
-        // --- PROPIEDADES AÑADIDAS PARA US 2.2.7 ---
+        private VesselVisitNotification() {} // Constructor para EF Core
 
-        // Almacena el muelle asignado
-        public DockId? AssignedDockId { get; private set; }
-
-        // Almacena la razón del rechazo
-        public string? RejectionReason { get; private set; }
-
-        // Propiedades de auditoría (AC4)
-        public Guid? DecidingOfficerId { get; private set; } // Asumimos Guid, podría ser un Value Object "UserId"
-        public DateTime? DecisionTimestamp { get; private set; }
-
-        // --- FIN PROPIEDADES AÑADIDAS ---
-
-        private VesselVisitNotification() { } // Constructor para EF Core
-
-        public VesselVisitNotification(VesselVisitNotificationId id /*, ... */)
+        // Asumo que tienes un constructor para crearla (de US 2.2.8)
+        public VesselVisitNotification(VesselVisitNotificationId id /*, ... otros datos */)
         {
             this.Id = id;
             this.Status = NotificationStatus.InProgress;
-            this.CargoManifest = new CargoManifest("");
+            this.CargoManifest = new CargoManifest(""); // Inicial
         }
 
-        // --- LÓGICA DE US 2.2.9 (EXISTENTE) ---
+        // --- LÓGICA CLAVE PARA US 2.2.9 ---
+
+        /**
+         * Actualiza los datos de la notificación.
+         * REGLA: Solo se puede modificar si está 'InProgress'.
+         */
         public void UpdateData(CargoManifest newCargoManifest)
         {
             if (this.Status != NotificationStatus.InProgress)
@@ -98,3 +90,14 @@ namespace DDDSample.Domain.VesselVisitNotifications
 }
 
 // THE CODE ABOVE MUST GO IN THE SAME FILE AS 2.2.9 AND MAYBE ANOTHER MORE
+
+            // (Opcional) Validación: No se puede enviar sin datos de manifiesto
+            if (string.IsNullOrWhiteSpace(this.CargoManifest.Data))
+            {
+                throw new InvalidOperationException("Cannot submit: Cargo manifest data is required.");
+            }
+
+            this.Status = NotificationStatus.Submitted;
+        }
+    }
+}

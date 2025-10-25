@@ -86,6 +86,13 @@ namespace DDDSample.Domain.VesselVisitNotifications
 
         // --- MÉTODO DE MAPEO (ACTUALIZADO) ---
 
+            // 4. Guardar los cambios en la base de datos
+            await _unitOfWork.CompleteAsync();
+
+            // 5. Devolver el DTO de respuesta
+            return MapToDto(notification);
+        }
+
         private VesselVisitNotificationDto MapToDto(VesselVisitNotification n)
         {
             return new VesselVisitNotificationDto
@@ -105,3 +112,8 @@ namespace DDDSample.Domain.VesselVisitNotifications
 }
 
 // THE CODE ABOVE MUST GO IN THE SAME FILE AS 2.2.9 AND MAYBE ANOTHER MORE
+                CargoManifestData = n.CargoManifest.Data
+            };
+        }
+    }
+}

@@ -9,8 +9,9 @@ namespace DDDSample.Infrastructure.VesselVisitNotifications
     {
         public void Configure(EntityTypeBuilder<VesselVisitNotification> builder)
         {
-            builder.ToTable("VesselVisitNotifications", SchemaNames.Port);
+            builder.ToTable("VesselVisitNotifications", SchemaNames.Port); // Asumo un SchemaName
 
+            // Configurar la Clave Primaria (que es un Value Object)
             builder.HasKey(n => n.Id);
             builder.Property(n => n.Id)
                 .HasConversion(id => id.Value, value => new VesselVisitNotificationId(value))
@@ -58,3 +59,22 @@ namespace DDDSample.Infrastructure.VesselVisitNotifications
 }
 
 // THE CODE ABOVE MUST GO IN THE SAME FILE AS 2.2.9 AND MAYBE ANOTHER MORE
+            
+            // Configurar el Enum de Estado
+            builder.Property(n => n.Status)
+                .IsRequired()
+                .HasConversion<string>() // Guardar como string (más legible)
+                .HasMaxLength(50);
+
+            // Configurar el Value Object CargoManifest
+            builder.OwnsOne(n => n.CargoManifest, cm =>
+            {
+                cm.Property(p => p.Data)
+                  .HasColumnName("CargoManifestData")
+                  .IsRequired(false); // Puede ser nulo o vacío al inicio
+            });
+
+            // ... (Configurar otras propiedades...)
+        }
+    }
+}
