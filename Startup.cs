@@ -17,6 +17,12 @@ using DDDSample1.Domain.Products;
 using DDDSample1.Domain.Families;
 using DDDSample1.Domain.ShippingAgents;
 using Microsoft.OpenApi.Models;
+using DDDSample1.Domain.VesselTypes;
+using DDDSample1.Infrastructure.VesselTypes;
+using DDDSample1.Domain.Vessels;
+using DDDSample1.Infrastructure.Vessels;
+using DDDSample1.Domain.Docks;
+using DDDSample1.Infrastructure.Docks;
 
 namespace DDDSample1
 {
@@ -78,6 +84,12 @@ namespace DDDSample1
             services.AddTransient<FamilyService>();
             services.AddTransient<IShippingAgentORepository, ShippingAgentORepository>();
             services.AddTransient<ShippingAgentOService>();
+            services.AddTransient<IVesselTypeRepository, VesselTypeRepository>();
+            services.AddTransient<VesselTypeService>();
+            services.AddTransient<IDockRepository, DockRepository>();
+            services.AddTransient<DockService>();
+            services.AddTransient<IVesselRepository, VesselRepository>();
+            services.AddTransient<VesselService>();
         }
     }
 }

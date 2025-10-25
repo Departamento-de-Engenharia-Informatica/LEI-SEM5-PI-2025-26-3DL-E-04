@@ -85,5 +85,35 @@ namespace DDDSample1.Domain.VesselTypes
 
             return ToDto(vesselType);
         }
+
+        public async Task<List<VesselTypeDto>> GetByNameAsync(string name)
+        {
+            var vesselTypes = await _vesselTypeRepository.GetByNameAsync(name);
+            return vesselTypes.Select(ToDto).ToList();
+        }
+
+        public async Task<List<VesselTypeDto>> GetByDescriptionAsync(string description)
+        {
+            var vesselTypes = await _vesselTypeRepository.GetByDescriptionAsync(description);
+            return vesselTypes.Select(ToDto).ToList();
+        }
+
+        public async Task<List<VesselTypeDto>> GetByCapacityRangeAsync(int minCapacity, int maxCapacity)
+        {
+            var vesselTypes = await _vesselTypeRepository.GetByCapacityRangeAsync(minCapacity, maxCapacity);
+            return vesselTypes.Select(ToDto).ToList();
+        }
+
+        public async Task<List<VesselTypeDto>> GetByConstraintsAsync(int maxRows, int maxBays, int maxTiers)
+        {
+            var vesselTypes = await _vesselTypeRepository.GetByConstraintsAsync(maxRows, maxBays, maxTiers);
+            return vesselTypes.Select(ToDto).ToList();
+        }
+
+        public async Task<List<VesselTypeDto>> SearchAsync(string? name, string? description, int? minCapacity, int? maxCapacity)
+        {
+            var vesselTypes = await _vesselTypeRepository.SearchAsync(name, description, minCapacity, maxCapacity);
+            return vesselTypes.Select(ToDto).ToList();
+        }
     }
 }

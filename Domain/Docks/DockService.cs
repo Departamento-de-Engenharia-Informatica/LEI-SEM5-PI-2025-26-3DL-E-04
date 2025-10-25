@@ -118,14 +118,14 @@ namespace DDDSample1.Domain.Docks
                 Depth = dock.Depth.Value,
                 Length = dock.Length.Value,
                 MaxDraft = dock.MaxDraft.Value,
-               AllowedVesselTypes = dock.AllowedVesselTypes.Select(vt => new VesselTypeDto(
-        vt.Id.AsGuid(),              // Pass the Id as a Guid
-        vt.Name.Value,               // Pass Name (assuming Name is a value object with a Value property)
-        vt.Description.Value,        // Pass Description (assuming Description is a value object with a Value property)
-        vt.Capacity.Value,           // Pass Capacity (assuming Capacity is a value object with a Value property)
-        vt.Constraints               // Pass Constraints (assuming Constraints is already of type OperationalConstraints)
-    )
-).ToList()
+                AllowedVesselTypes = dock.AllowedVesselTypes.Select(vt => new VesselTypeDto(
+                    vt.Id.AsGuid(),              // Pass the Id as a Guid
+                    vt.Name,                      // Use Name directly if it's a string
+                    vt.Description,               // Use Description directly if it's a string
+                    vt.Capacity,                  // Use Capacity directly if it's an int (or any primitive type)
+                    vt.Constraints                // Use Constraints directly if it's already of type OperationalConstraints
+                )).ToList()
+
 
 
             };            

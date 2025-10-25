@@ -48,6 +48,68 @@ namespace DDDSample1.Controllers
             }
         }
 
+        [HttpGet("search/name/{name}")]
+        public async Task<ActionResult<List<VesselTypeDto>>> GetByName(string name)
+        {
+            try
+            {
+                var vesselTypes = await _service.GetByNameAsync(name);
+                return Ok(vesselTypes);
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(new { Message = ex.Message });
+            }
+        }
+
+        [HttpGet("search/description/{description}")]
+        public async Task<ActionResult<List<VesselTypeDto>>> GetByDescription(string description)
+        {
+            try
+            {
+                var vesselTypes = await _service.GetByDescriptionAsync(description);
+                return Ok(vesselTypes);
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(new { Message = ex.Message });
+            }
+        }
+
+        [HttpGet("search/capacity")]
+        public async Task<ActionResult<List<VesselTypeDto>>> GetByCapacityRange(
+            [FromQuery] int minCapacity, 
+            [FromQuery] int maxCapacity)
+        {
+            try
+            {
+                var vesselTypes = await _service.GetByCapacityRangeAsync(minCapacity, maxCapacity);
+                return Ok(vesselTypes);
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(new { Message = ex.Message });
+            }
+        }
+
+        [HttpGet("search")]
+        public async Task<ActionResult<List<VesselTypeDto>>> Search(
+            [FromQuery] string? name,
+            [FromQuery] string? description,
+            [FromQuery] int? minCapacity,
+            [FromQuery] int? maxCapacity)
+        {
+            try
+            {
+                var vesselTypes = await _service.SearchAsync(name, description, minCapacity, maxCapacity);
+                return Ok(vesselTypes);
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(new { Message = ex.Message });
+            }
+        }
+
         [HttpPost]
         public async Task<ActionResult<VesselTypeDto>> Create([FromBody] CreatingVesselTypeDto dto)
         {

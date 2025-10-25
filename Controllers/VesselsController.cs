@@ -68,7 +68,7 @@ namespace DDDSample1.Controllers
 
 
         [HttpPost]
-        public async Task<ActionResult<VesselDto>> CreateVesselAsync(CreateVesselDto dto)
+        public async Task<ActionResult<VesselDto>> CreateAsync(CreatingVesselDto dto)
         {
             try
             {
@@ -82,7 +82,7 @@ namespace DDDSample1.Controllers
         }
 
         [HttpPut("{id}")]
-        public async Task<ActionResult<VesselDto>> UpdateVesselAsync(Guid id, UpdateVesselDto dto)
+        public async Task<ActionResult<VesselDto>> UpdateAsync(Guid id, UpdatingVesselDto dto)
         {
             try
             {
@@ -98,22 +98,6 @@ namespace DDDSample1.Controllers
             }
         }
 
-        // [HttpDelete("{id}")]
-        // public async Task<ActionResult<VesselDto>> Delete(Guid id)
-        // {
-        //     try
-        //     {
-        //         var vessel = await _service.DeleteAsync(id);
-        //         if (vessel == null)
-        //             return NotFound();
-
-        //         return Ok(vessel);
-        //     }
-        //     catch (Exception ex)
-        //     {
-        //         return BadRequest(new { Message = ex.Message });
-        //     }
-        // }
     }
 
     
