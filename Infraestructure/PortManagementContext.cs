@@ -3,6 +3,10 @@
     // ADD THIS DBSETS
     public DbSet<StaffMember> StaffMembers { get; set; }
     public DbSet<Qualification> Qualifications { get; set; }
+// ... (inside PortManagementContext)
+
+    // ADD THIS DBSET
+    public DbSet<VesselVisitNotification> VesselVisitNotifications { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -13,6 +17,10 @@
         modelBuilder.ApplyConfiguration(new QualificationEntityTypeConfiguration());
 
         // ... (Other configurations)
+        // ADD THIS LINE
+        modelBuilder.ApplyConfiguration(new VesselVisitNotificationEntityTypeConfiguration());
+
+        // ... (Rest configurations like DockEntityTypeConfiguration)
     }
 
 // ...
