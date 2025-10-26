@@ -39,15 +39,15 @@ namespace DDDSample1.Domain.Vessels
             };
         }
 
-        public async Task<List<VesselDto>> GetAllAsync()
+        public async Task<List<VesselDto>> GetAllVesselsAsync()
         {
-            var vessels = await _vesselRepository.GetAllAsync();
+            var vessels = await _vesselRepository.GetAllVesselsAsync();
             return vessels.Select(ToDto).ToList();
         }
 
-        public async Task<VesselDto> GetByIdAsync(Guid id)
+        public async Task<VesselDto> GetVesselByIdAsync(Guid id)
         {
-            var vessel = await _vesselRepository.GetByIdAsync(new VesselId(id));
+            var vessel = await _vesselRepository.GetVesselByIdAsync(new VesselId(id));
             if (vessel == null)
                 return null;
             

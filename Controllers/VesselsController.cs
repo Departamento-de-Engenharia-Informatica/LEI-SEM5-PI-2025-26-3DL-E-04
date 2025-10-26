@@ -22,7 +22,7 @@ namespace DDDSample1.Controllers
         {
             try
             {
-                var vessels = await _service.GetAllAsync();
+                var vessels = await _service.GetAllVesselsAsync();
                 return Ok(vessels);
             }
             catch (Exception ex)
@@ -36,7 +36,7 @@ namespace DDDSample1.Controllers
         {
             try
             {
-                var vessel = await _service.GetByIdAsync(id);
+                var vessel = await _service.GetVesselByIdAsync(id);
                 if (vessel == null)
                     return NotFound();
 

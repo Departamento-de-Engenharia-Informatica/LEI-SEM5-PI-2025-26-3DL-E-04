@@ -6,5 +6,7 @@ namespace DDDSample1.Domain.Vessels
     {
         public string? VesselName { get; set; }
         public string? OwnerId { get; set; }
+
+        public UpdatingVesselDto() { }
     }
 }

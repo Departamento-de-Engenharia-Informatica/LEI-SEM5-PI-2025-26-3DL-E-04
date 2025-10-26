@@ -10,7 +10,6 @@ namespace DDDSample1.Domain.Docks
         public double? Length { get; set; }
         public double? Depth { get; set; }
         public double? MaxDraft { get; set; }
-        public List<Guid>? AllowedVesselTypes { get; set; } = new List<Guid>();
         public UpdatingDockDto() { }
     }
 }

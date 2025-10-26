@@ -9,6 +9,8 @@ namespace DDDSample1.Domain.Vessels
         public Guid VesselTypeId { get; set; }
         public Guid OwnerId { get; set; }
 
+        public CreatingVesselDto() { }
+
         public CreatingVesselDto(string imo, string vesselName, Guid vesselTypeId, Guid ownerId)
         {
             IMO = imo;
