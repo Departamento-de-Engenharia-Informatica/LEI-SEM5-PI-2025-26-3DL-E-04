@@ -5,7 +5,7 @@ using System.Threading.Tasks;
 using Microsoft.EntityFrameworkCore;
 using DDDSample1.Domain.VesselVisitNotifications;
 using DDDSample1.Domain.Shared;
-using DDDSample1.Infrastructure;
+using DDDSample1.Infrastructure.Shared;
 
 namespace DDDSample1.Infrastructure.VesselVisitNotifications
 {
@@ -32,7 +32,7 @@ namespace DDDSample1.Infrastructure.VesselVisitNotifications
             .FirstOrDefaultAsync(d => d.Id == id);
         }
 
-        public async Task<List<VesselVisitNotification>> GetByVesselIdAsync(Guid vesselId)
+        public async Task<List<VesselVisitNotification>> GetNotificationByVesselIdAsync(Guid vesselId)
         {
             return await _context.VesselVisitNotifications
                 .Where(vvn => vvn.Vessel.Id.AsGuid() == vesselId)
@@ -57,6 +57,15 @@ namespace DDDSample1.Infrastructure.VesselVisitNotifications
                 .Include(vvn => vvn.Vessel)
                 .Include(vvn => vvn.SubmittedBy)
                 .ToListAsync();
+        }
+
+        public async Task<VesselVisitNotification> AddVesselVisitNotificationAsync(VesselVisitNotification vesselVisitNotification)
+        {
+            await _context.VesselVisitNotifications.AddAsync(vesselVisitNotification);
+
+            await _context.SaveChangesAsync();
+
+            return vesselVisitNotification;
         }
     }
 }

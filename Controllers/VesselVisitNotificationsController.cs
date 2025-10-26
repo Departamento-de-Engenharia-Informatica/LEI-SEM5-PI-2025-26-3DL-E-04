@@ -42,7 +42,7 @@ namespace DDDSample1.Controllers
         
         // POST: api/VesselVisitNotifications
         [HttpPost]
-        public async Task<ActionResult<VesselVisitNotificationDto>> CreateAsync(CreateVesselVisitNotificationDto dto)
+        public async Task<ActionResult<VesselVisitNotificationDto>> CreateAsync(CreatingVesselVisitNotificationDto dto)
         {
             var VesselVisitNotification = await _service.AddVesselVisitNotificationAsync(dto);
 

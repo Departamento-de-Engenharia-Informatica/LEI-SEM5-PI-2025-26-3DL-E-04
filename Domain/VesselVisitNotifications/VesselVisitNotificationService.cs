@@ -43,7 +43,7 @@ namespace DDDSample1.Domain.VesselVisitNotifications
         // Get VesselVisitNotification by ID
         public async Task<List<VesselVisitNotificationDto>> GetByVesselIdAsync(Guid id)
         {
-            var vesselVisitNotifications = await _VesselVisitNotificationRepository.GetByVesselIdAsync(id);
+            var vesselVisitNotifications = await _VesselVisitNotificationRepository.GetNotificationByVesselIdAsync(id);
 
             return vesselVisitNotifications.Select(ToDto).ToList();
         }
