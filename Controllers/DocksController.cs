@@ -63,12 +63,8 @@ namespace DDDSample1.Controllers
         
         // PUT: api/Docks/5
         [HttpPut("{id}")]
-        public async Task<ActionResult<DockDto>> UpdateDockAsync(UpdatingDockDto dto, Guid id)
+        public async Task<ActionResult<DockDto>> UpdateDockAsync([FromBody] UpdatingDockDto dto, Guid id)
         {
-            if (id != dto.Id)
-            {
-                return BadRequest();
-            }
 
             try
             {

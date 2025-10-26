@@ -31,6 +31,8 @@ namespace DDDSample1.Domain.Docks
             Depth = depth ?? throw new BusinessRuleValidationException("Dock depth is required.");
             Length = length ?? throw new BusinessRuleValidationException("Dock length is required.");
             MaxDraft = maxDraft ?? throw new BusinessRuleValidationException("Dock maximum draft is required.");
+
+            AllowedVesselTypes = new List<VesselType>(); // ← initialize it here!
         }
 
         public void UpdateDock(

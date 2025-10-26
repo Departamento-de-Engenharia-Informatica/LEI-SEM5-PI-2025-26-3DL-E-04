@@ -27,14 +27,14 @@ namespace DDDSample1.Domain.Docks
         // Get all docks
         public async Task<List<DockDto>> GetAllAsync()
         {
-            var docks = await _dockRepository.GetAllAsync();
+            var docks = await _dockRepository.GetAllDocksAsync();
             return docks.Select(ToDto).ToList();
         }
 
         // Get dock by ID
         public async Task<DockDto> GetByIdAsync(DockId id)
         {
-            var dock = await _dockRepository.GetByIdAsync(id);
+            var dock = await _dockRepository.GetDockByIdAsync(id);
             if (dock == null)
                 return null;
 
@@ -77,16 +77,23 @@ namespace DDDSample1.Domain.Docks
                 dto.Length.HasValue ? new Length(dto.Length.Value) : null,
                 dto.MaxDraft.HasValue ? new MaxDraft(dto.MaxDraft.Value) : null
             );
-
             if (dto.AllowedVesselTypes != null)
             {
                 var vesselTypes = await ValidateAndGetVesselTypesAsync(dto.AllowedVesselTypes);
-                dock.AllowedVesselTypes.Clear();
+
+                // Detach all current items that are not in the new list
+                dock.AllowedVesselTypes.RemoveAll(v => !dto.AllowedVesselTypes.Contains(v.Id.AsGuid()));
+
+                // Add only new ones that aren't already in the collection
                 foreach (var vt in vesselTypes)
                 {
-                    dock.AllowVesselType(vt);
+                    if (!dock.AllowedVesselTypes.Any(v => v.Id == vt.Id))
+                    {
+                        dock.AllowedVesselTypes.Add(vt);
+                    }
                 }
             }
+
 
             await _unitOfWork.CommitAsync();
             return ToDto(dock);
@@ -125,9 +132,6 @@ namespace DDDSample1.Domain.Docks
                     vt.Capacity,                  // Use Capacity directly if it's an int (or any primitive type)
                     vt.Constraints                // Use Constraints directly if it's already of type OperationalConstraints
                 )).ToList()
-
-
-
             };            
         }
 
