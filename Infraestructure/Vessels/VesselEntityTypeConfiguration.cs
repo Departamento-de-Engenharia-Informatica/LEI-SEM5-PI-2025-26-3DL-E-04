@@ -12,6 +12,20 @@ namespace DDDSample1.Infrastructure.Vessels
             builder.ToTable("Vessels", SchemaNames.DDDSample1);
             builder.HasKey(b => b.Id);
 
+            builder.OwnsOne(v => v.IMO, imo =>
+            {
+                imo.Property(i => i.Value)
+                   .HasColumnName("IMO")
+                   .IsRequired();
+            });
+
+            builder.OwnsOne(v => v.VesselName, imo =>
+            {
+                imo.Property(i => i.Value)
+                   .HasColumnName("VesselName")
+                   .IsRequired();
+            });
+
             // Configure shadow foreign key for Owner
             builder.HasOne(v => v.Owner)
                    .WithMany() // if you don't want a collection in Owner
