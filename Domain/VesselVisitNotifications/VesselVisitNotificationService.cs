@@ -5,7 +5,9 @@ using System.Threading.Tasks;
 using DDDSample1.Domain.Shared;
 using DDDSample1.Domain.Vessels;
 using DDDSample1.Domain.ShippingAgentOrganization;
+using DDDSample1.Domain.Docks; // <--- AÑADIDO DE 2.2.8
 
+// NAMESPACE ESTANDARIZADO A DDDSample1
 namespace DDDSample1.Domain.VesselVisitNotifications
 {
     public class VesselVisitNotificationService
@@ -14,20 +16,23 @@ namespace DDDSample1.Domain.VesselVisitNotifications
         private readonly IVesselVisitNotificationRepository _VesselVisitNotificationRepository;
         private readonly IVesselRepository _vesselRepository;
         private readonly IShippingAgentORepository _shippingAgentORepository;
+        private readonly IDockRepository _dockRepo; // <--- AÑADIDO DE 2.2.8
 
         public VesselVisitNotificationService(
             IUnitOfWork unitOfWork,
             IVesselVisitNotificationRepository VesselVisitNotificationRepository,
             IVesselRepository vesselRepository,
-            IShippingAgentORepository shippingAgentORepository)
+            IShippingAgentORepository shippingAgentORepository,
+            IDockRepository dockRepo) // <--- AÑADIDO DE 2.2.8
         {
             _unitOfWork = unitOfWork;
             _VesselVisitNotificationRepository = VesselVisitNotificationRepository;
             _vesselRepository = vesselRepository;
             _shippingAgentORepository = shippingAgentORepository;
+            _dockRepo = dockRepo; // <--- AÑADIDO DE 2.2.8
         }
 
-        // Get all VesselVisitNotifications
+        // --- Métodos 'Get' de 2.2.9 ---
         public async Task<List<VesselVisitNotificationDto>> GetAllNotificationsAsync()
         {
             var vesselVisitNotifications = await _VesselVisitNotificationRepository.GetAllNotificationsAsync();
@@ -40,32 +45,27 @@ namespace DDDSample1.Domain.VesselVisitNotifications
             return vesselVisitNotification == null ? null : ToDto(vesselVisitNotification);
         }
 
-        // Get VesselVisitNotification by ID
         public async Task<List<VesselVisitNotificationDto>> GetByVesselIdAsync(Guid id)
         {
             var vesselVisitNotifications = await _VesselVisitNotificationRepository.GetNotificationByVesselIdAsync(id);
-
             return vesselVisitNotifications.Select(ToDto).ToList();
         }
 
         public async Task<List<VesselVisitNotificationDto>> GetByStatusAsync(string status)
         {
             var vesselVisitNotifications = await _VesselVisitNotificationRepository.GetByStatusAsync(status);
-
             return vesselVisitNotifications.Select(ToDto).ToList();
         }
 
         public async Task<List<VesselVisitNotificationDto>> GetBySubmittedByIdAsync(Guid submittedById)
         {
             var vesselVisitNotifications = await _VesselVisitNotificationRepository.GetBySubmittedByIdAsync(submittedById);
-
             return vesselVisitNotifications.Select(ToDto).ToList();
         }
 
-        // Add a new VesselVisitNotification
+        // --- Método 'Add' de 2.2.9 ---
         public async Task<VesselVisitNotificationDto> AddVesselVisitNotificationAsync(CreatingVesselVisitNotificationDto dto)
         {
-            // Load existing Vessel from repository
             var vessel = await _vesselRepository.GetByIdAsync(new VesselId(dto.VesselId));
             if (vessel == null)
                 throw new BusinessRuleValidationException("Invalid Vessel ID.");
@@ -74,23 +74,13 @@ namespace DDDSample1.Domain.VesselVisitNotifications
             if (agent == null)
                 throw new BusinessRuleValidationException("Invalid Shipping Agent Representative ID.");
 
-            // Map CargoManifests (validate ISO 6346)
             var cargoManifests = dto.CargoManifests?
                 .Select(c =>
                 {
-                    var containers = c.ContainerIdentifiers.Select(id =>
-                    {
-                        if (!System.Text.RegularExpressions.Regex.IsMatch(id, "^[A-Z]{4}\\d{7}$"))
-                            throw new BusinessRuleValidationException($"Invalid container ID: {id}");
-                        return new ContainerIdentifier(id);
-                    }).ToList();
-
+                    var containers = c.ContainerIdentifiers.Select(id => new ContainerIdentifier(id)).ToList();
                     return new CargoManifest(c.ManifestType, containers);
                 })
                 .ToList() ?? new List<CargoManifest>();
-
-
-
 
             var crewMembers = dto.CrewMembers?
                 .Select(c => new CrewMember(c.Name, c.CitizenId, c.Nationality))
@@ -107,112 +97,113 @@ namespace DDDSample1.Domain.VesselVisitNotifications
 
             await _VesselVisitNotificationRepository.AddAsync(vnn);
             await _unitOfWork.CommitAsync();
-
             return ToDto(vnn);
         }
 
+        // --- Método 'Update' FUSIONADO ---
+        // Llama al nuevo método en la entidad
         public async Task<VesselVisitNotificationDto> UpdateVesselVisitNotificationAsync(UpdatingVesselVisitNotificationDto dto, Guid id)
         {
             var vnn = await _VesselVisitNotificationRepository.GetByIdAsync(new VesselVisitNotificationId(id));
             if (vnn == null)
                 return null;
+            
+            // Mapear DTOs a Entidades de Dominio
+             var cargoManifests = dto.CargoManifests?
+                .Select(c =>
+                {
+                    var containers = c.ContainerIdentifiers.Select(cid => new ContainerIdentifier(cid)).ToList();
+                    return new CargoManifest(c.ManifestType, containers);
+                })
+                .ToList() ?? new List<CargoManifest>();
 
-
+            var crewMembers = dto.CrewMembers?
+                .Select(c => new CrewMember(c.Name, c.CitizenId, c.Nationality))
+                .ToList() ?? new List<CrewMember>();
+            
+            // Llamar a la lógica de negocio en la Entidad
             vnn.UpdateVesselVisitNotification(
                 dto.ETA,
-                dto.ETD
+                dto.ETD,
+                cargoManifests,
+                crewMembers
             );
-
-
-            if (dto.CargoManifests != null)
-            {
-                vnn.CargoManifests.Clear();
-                foreach (var cm in dto.CargoManifests)
-                {
-                    var containers = cm.ContainerIdentifiers.Select(id => new ContainerIdentifier(id)).ToList();
-                    vnn.CargoManifests.Add(new CargoManifest(cm.ManifestType, containers));
-                }
-            }
-
-            if (dto.CrewMembers != null)
-            {
-                vnn.CrewMembers.Clear();
-                foreach (var cm in dto.CrewMembers)
-                {
-                    vnn.CrewMembers.Add(new CrewMember(cm.Name, cm.CitizenId, cm.Nationality));
-                }
-            }
 
             await _unitOfWork.CommitAsync();
             return ToDto(vnn);
         }
 
-
+        // --- Método 'Submit' de 2.2.9 ---
         public async Task<VesselVisitNotificationDto> SubmitVesselVisitNotificationAsync(Guid id)
         {
             var vnn = await _VesselVisitNotificationRepository.GetNotificationByIdAsync(new VesselVisitNotificationId(id));
-
             if (vnn == null)
                 throw new BusinessRuleValidationException("Vessel Visit Notification not found.");
 
             vnn.Submit();
-
             await _unitOfWork.CommitAsync();
-
             return ToDto(vnn);
         }
 
-        public async Task<VesselVisitNotificationDto> ApproveVesselVisitNotificationAsync(Guid id)
+        // --- MÉTODO 'Approve' FUSIONADO (de 2.2.8) ---
+        public async Task<VesselVisitNotificationDto> ApproveVesselVisitNotificationAsync(Guid notificationId, ApproveNotificationDto dto, Guid officerId)
         {
-            var vnn = await _VesselVisitNotificationRepository.GetNotificationByIdAsync(new VesselVisitNotificationId(id));
-
+            var vnnId = new VesselVisitNotificationId(notificationId);
+            var vnn = await _VesselVisitNotificationRepository.GetNotificationByIdAsync(vnnId);
             if (vnn == null)
-                throw new BusinessRuleValidationException("Vessel Visit Notification not found.");
+                throw new EntityNotFoundException("Vessel Visit Notification not found.");
 
-            vnn.Approve();
+            var dockId = new DockId(dto.DockId);
+            var dock = await _dockRepo.GetByIdAsync(dockId);
+            if (dock == null)
+                throw new ArgumentException("Invalid Dock ID. The specified dock does not exist.");
 
+            vnn.Approve(dockId, officerId);
             await _unitOfWork.CommitAsync();
-
             return ToDto(vnn);
         }
 
-        public async Task<VesselVisitNotificationDto> RejectVesselVisitNotificationAsync(Guid id)
+        // --- MÉTODO 'Reject' FUSIONADO (de 2.2.8) ---
+        public async Task<VesselVisitNotificationDto> RejectVesselVisitNotificationAsync(Guid notificationId, RejectNotificationDto dto, Guid officerId)
         {
-            var vnn = await _VesselVisitNotificationRepository.GetNotificationByIdAsync(new VesselVisitNotificationId(id));
-
+            var vnnId = new VesselVisitNotificationId(notificationId);
+            var vnn = await _VesselVisitNotificationRepository.GetNotificationByIdAsync(vnnId);
             if (vnn == null)
-                throw new BusinessRuleValidationException("Vessel Visit Notification not found.");
+                throw new EntityNotFoundException("Vessel Visit Notification not found.");
 
-            vnn.Reject();
-
+            vnn.Reject(dto.Reason, officerId);
             await _unitOfWork.CommitAsync();
-
             return ToDto(vnn);
         }
 
-        private VesselVisitNotificationDto ToDto(VesselVisitNotification VesselVisitNotification)
+        // --- MÉTODO 'ToDto' FUSIONADO ---
+        private VesselVisitNotificationDto ToDto(VesselVisitNotification vnn)
         {
             return new VesselVisitNotificationDto(
-                VesselVisitNotification.Id.AsGuid(),
-                VesselVisitNotification.Vessel.Id.AsGuid(),
-                VesselVisitNotification.Vessel.VesselName,
-                VesselVisitNotification.Vessel.IMO,
-                VesselVisitNotification.SubmittedBy.Id.AsGuid(),
-                VesselVisitNotification.SubmittedBy.Name.Value,
-                VesselVisitNotification.Status.Value,
-                VesselVisitNotification.ETA,
-                VesselVisitNotification.ETD,
-                VesselVisitNotification.CargoManifests
+                vnn.Id.AsGuid(),
+                vnn.Vessel.Id.AsGuid(),
+                vnn.Vessel.VesselName, // Asumo que Vessel tiene VesselName
+                vnn.Vessel.IMO, // Asumo que Vessel tiene IMO
+                vnn.SubmittedBy.Id.AsGuid(),
+                vnn.SubmittedBy.Name.Value, // Asumo que SubmittedBy tiene Name.Value
+                vnn.Status.Value,
+                vnn.ETA,
+                vnn.ETD,
+                vnn.CargoManifests
                     .Select(cm => new CargoManifestDto(
                     cm.ManifestType,
-                    cm.Containers.Select(c => c.Value).ToList()  // Convert ContainerIdentifier -> string
+                    cm.Containers.Select(c => c.Value).ToList()
                     ))
                     .ToList(),
-                VesselVisitNotification.CrewMembers
+                vnn.CrewMembers
                     .Select(cm => new CrewMemberDto(cm.Name, cm.CitizenId, cm.Nationality))
-                    .ToList()
+                    .ToList(),
+                // --- Campos añadidos ---
+                vnn.AssignedDockId?.AsGuid(), // Convertir DockId a Guid?
+                vnn.RejectionReason,
+                vnn.DecidingOfficerId,
+                vnn.DecisionTimestamp
             );
         }
-
     }
 }
