@@ -7,71 +7,59 @@ skinparam classAttributeIconSize 0
 
 title Class Diagram - US223
 
-class PortAuthorityOfficerMenu {
-    + registerDock()
-    + updateDock()
-}
-
-' findDock() -> can the officer is supposed to filter the docks with the criteria?
-
-
 class DocksController {
-    + Controller(DockService)
-    + createDock(name: string, location: string, length: double, depth: double, maxDraft: double) : String
-    + updateDock(newName: string?, newLocation: string?, newLength: double?, newDepth: double?, newMaxDraft: double?) : void
+    + DocksController(DockService)
+    + CreateDock(CreatingDockDto) : ActionResult<DockDto>
+    + UpdateDock(UpdatingDockDto) : ActionResult<DockDto>
 }
 
 ' createDock and updateDock returns a message
 
 class DockService {
     + DocksService(DockRepository)
-    + createDock(name: string, location: string, length: double, depth: double, maxDraft: double) : Dock
-    + updateDock(newName: string?, newLocation: string?, newLength: double?, newDepth: double?, newMaxDraft: double?) : void
-    + findDock(name: string, location: string,   AllowedVesselTypes: List<VesselType>)
+    + AddDockAsync(CreatingDockDto) : DockDto
+    + UpdateDockAsync(UpdatingDockDto) : DockDto
+    + SearchAsync(name?, location?, vesselId?) : List<DockDto>
 }
 
 class DockRepository {
-    + DockRepository()
-    + save(Dock) : Dock
-    + findDock(name: string, location: string,   AllowedVesselTypes: List<VesselType>)
+    + DockRepository(DDDSample1Context)
+    + AddDockAsync(Dock) : DockDto
+    + SearchAsync(name?, location?, vesselId?) : List<Dock>
 }
 
 class Dock {
-    - DockID: int
+    - DockId: Guid
     - DockName: string
     - Depth: double
     - Length: double
     - MaxDraft: double
-    -   AllowedVesselTypes: List<VesselType>
-    + getDockId(): int
+    - AllowedVesselTypes: List<VesselType>
+    + getDockId(): Guid
     + getDockName(): string
     + getDepth(): double
     + getLength(): double
     + getMaxDraft(): double
-    + get  AllowedVesselTypes(): List<VesselType>
+    + get AllowedVesselTypes(): List<VesselType>
 
-    + Dock(name: string, location: string, length: double, depth: double, maxDraft: double)
-    + UpdateDock(newName: string?, newLocation: string?, newLength: double?, newDepth: double?, newMaxDraft: double?) : void
+    + Dock(name, location, length, depth, maxDraft)
+    + UpdateDock(newName?, newLocation?, newLength?, newDepth?, newMaxDraft?) 
 }
 
 class VesselType {
     - VesselName: string
     - Description: string
     - Capacity: double
-    - Rows: int
-    - Tiers: int
-    - Bays: int
+    - Constraints : OperationalConstraints
     + getVesselName(): string
     + getDescription(): string
     + getCapacity(): double
-    + getRows(): int
-    + getTiers(): int
-    + getBays(): int
+    + getConstraints(): OperationalConstraints
+
+    + VesselType(vesselName, description, capacity, contraints)
 }
 
-' to be updated later when the VesselType class is completed
 
-PortAuthorityOfficer "1" ..> "1" DocksController
 DocksController "1" ..> "1" DockService
 DockService "1" ..> "1" DockRepository
 DockService ..> Dock : creates

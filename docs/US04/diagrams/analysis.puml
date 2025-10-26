@@ -18,23 +18,21 @@ class User {
 }
 
 class Dock {
-    dockId
-    dockName
-    location
-    length
-    depth 
-    maxDraft
-     AllowedVesselTypes
+    DockId
+    DockName
+    Location
+    Length
+    Depth 
+    MaxDraft
+    AllowedVesselTypes
 }
 
 class VesselType {
-    typeId
+    VesselTypeId
     typeName
-    typeDescription
-    typeCapacity
-    maxBays
-    maxRows
-    maxTiers
+    Description
+    Capacity
+    Constraints
 }
 
 note right of User
@@ -43,7 +41,7 @@ note right of User
 end note
 
 User "1" --> "0.." Dock : manages
-Dock "1.." --> "0.." VesselType : allows
+Dock "0.." --> "0.." VesselType : allows
 ' Dock "*" --> "*" VesselType : allows
 
 @enduml
