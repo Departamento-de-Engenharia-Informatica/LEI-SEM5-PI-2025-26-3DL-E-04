@@ -14,6 +14,15 @@ namespace DDDSample1.Infrastructure.Docks
             builder.HasKey(b => b.Id);
             builder.Property(b => b.Id)
                 .HasConversion(id => id.Value, value => new DockId(value));
+
+            builder.OwnsOne(x => x.DockName, n =>
+            {
+                n.Property(v => v.Value)
+                 .HasColumnName("DockName")
+                 .HasMaxLength(100)
+                 .IsRequired();
+            });
+
             builder.OwnsOne(x => x.DockLocation, t =>
             {
                 t.Property(t => t.Value)

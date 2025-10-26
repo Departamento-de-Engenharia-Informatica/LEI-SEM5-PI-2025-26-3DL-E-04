@@ -9,6 +9,8 @@ namespace DDDSample1.Domain.Vessels
 
         public string Value { get; }
 
+        private IMO() { }
+
         public IMO(string value)
         {
             if (string.IsNullOrWhiteSpace(value) || !ImoRegex.IsMatch(value))

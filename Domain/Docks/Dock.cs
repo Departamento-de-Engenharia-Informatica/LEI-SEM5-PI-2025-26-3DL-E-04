@@ -15,6 +15,8 @@ namespace DDDSample1.Domain.Docks
 
         public List<VesselType> AllowedVesselTypes { get; private set; } = new();
 
+        private Dock() { } // EF Core może teraz utworzyć instancję
+
         public Dock(
             DockName dockName, 
             DockLocation dockLocation, 

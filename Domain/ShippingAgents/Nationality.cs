@@ -6,6 +6,8 @@ namespace DDDSample1.Domain.ShippingAgents
     {
         public string Value { get; }
 
+        private Nationality() { } 
+
         public Nationality(string value)
         {
             if (string.IsNullOrWhiteSpace(value) || value.Length > 50)

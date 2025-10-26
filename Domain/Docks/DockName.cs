@@ -6,6 +6,8 @@ namespace DDDSample1.Domain.Docks
     {
         public string Value { get; }
 
+        private DockName() { }
+
         public DockName(string value)
         {
             if (string.IsNullOrWhiteSpace(value) || value.Length > 100)

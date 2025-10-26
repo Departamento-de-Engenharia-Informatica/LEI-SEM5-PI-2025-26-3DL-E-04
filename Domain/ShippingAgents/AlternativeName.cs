@@ -6,6 +6,8 @@ namespace DDDSample1.Domain.ShippingAgents
     {
         public string Value { get; }
 
+        private AlternativeName() { }
+
         public AlternativeName(string value)
         {
             if (value != null && (value.Length == 0 || value.Length > 50))

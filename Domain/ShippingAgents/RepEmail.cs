@@ -6,6 +6,7 @@ namespace DDDSample1.Domain.ShippingAgents
     {
         public string Value { get; }
 
+        private RepEmail() { } 
         public RepEmail(string value)
         {
             if (string.IsNullOrWhiteSpace(value) || !value.Contains("@") || value.Length > 100)

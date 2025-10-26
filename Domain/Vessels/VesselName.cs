@@ -6,6 +6,8 @@ namespace DDDSample1.Domain.Vessels
     {
         public string Value { get; }
 
+        private VesselName() { }
+
         public VesselName(string value)
         {
             if (string.IsNullOrWhiteSpace(value) || value.Length > 100)

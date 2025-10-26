@@ -6,6 +6,8 @@ namespace DDDSample1.Domain.Docks
     {
         public double Value { get; }
 
+        private Length() { }
+
         public Length(double value)
         {
            if (value <= 0) // upper limit?
