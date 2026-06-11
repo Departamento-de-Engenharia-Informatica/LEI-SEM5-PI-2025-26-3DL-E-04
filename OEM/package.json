@@ -38,7 +38,7 @@
     "axios": "^1.13.2",
     "bcrypt-nodejs": "0.0.3",
     "body-parser": "^1.18.2",
-    "celebrate": "^9.1.0",
+    "celebrate": "^12.2.0",
     "chai": "^4.2.0",
     "cors": "^2.8.4",
     "dotenv": "^5.0.1",
